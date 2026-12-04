@@ -18,7 +18,10 @@
   --aura-warning: #79511c;
   --aura-radius: 12px;
   --aura-shadow: 0 12px 32px rgb(18 28 45 / .12);
-  --sidebar-width: 224px;
+  --app-width: 430px;
+  --app-content-width: calc(var(--app-width) - 32px);
+  --app-gutter: max(0px, calc((100% - var(--app-width)) / 2));
+  --bottom-safe-area: max(8px, env(safe-area-inset-bottom, 0px));
   --top-control-height: 64px;
   --bottom-nav-height: 76px;
   --reading-size: 16px;

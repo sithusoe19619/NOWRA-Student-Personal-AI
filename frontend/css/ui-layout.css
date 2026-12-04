@@ -1,50 +1,74 @@
-/* Scope the global frame to its actual root; page sections are never sidebars. */
+/* One phone-style frame for phones, tablets, and desktop browsers. */
 body > aside {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: auto var(--app-gutter) var(--mobile-keyboard-offset, 0px);
   z-index: 30;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: var(--sidebar-width);
-  padding: 28px 16px;
-  border-right: 1px solid var(--bd);
+  width: auto;
+  height: calc(var(--bottom-nav-height) + var(--bottom-safe-area));
+  padding: 6px 8px calc(6px + var(--bottom-safe-area));
+  border-top: 1px solid var(--bd);
   background: var(--sf);
-  overflow-y: auto;
+  overflow: visible;
 }
-.brand, .mobile-brand { display: flex; align-items: center; gap: 10px; color: var(--tx); }
-.brand { margin-bottom: 32px; padding-inline: 8px; }
-.nowra-logo { width: 40px; height: 40px; flex: none; border-radius: 10px; }
-.brand-name { font-size: 22px; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
-.brand-name small { display: block; margin-top: 6px; font-size: 10px; font-weight: 500; letter-spacing: .025em; }
-/* Desktop navigation buttons participate directly in the sidebar flex layout. */
-#nav { display: contents; min-width: 0; }
+body > aside > .brand { display: none; }
+#nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  margin-inline: auto;
+}
 #nav button {
   position: relative;
   display: flex;
-  justify-content: flex-start;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   width: 100%;
-  min-height: 48px;
-  padding: 12px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 6px 2px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--mu);
-  text-align: left;
-  font-size: 14px;
+  text-align: center;
+  font-size: 12px;
   font-weight: 500;
 }
 #nav button svg { width: 21px; height: 21px; flex: none; }
 #nav button.on { background: var(--aura-selected); color: var(--tx); font-weight: 600; }
 #nav button:hover { background: var(--soft); }
-#nav em { margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 10px; background: var(--now); color: var(--aura-on-volt); font-size: 12px; font-weight: 600; font-style: normal; text-align: center; }
-.mobile-brand { display: none; }
-#main { min-width: 0; margin-left: var(--sidebar-width); padding: calc(var(--top-control-height) + 24px) 24px 48px; }
-#main > .w { width: 100%; min-width: 0; max-width: 1120px; margin-inline: auto; }
-#main[data-page="Coach"] > .w, #main[data-page="Calendar"] > .w { max-width: 1360px; }
+#nav em { position: absolute; top: 2px; right: 8px; min-width: 20px; margin: 0; padding: 1px 6px; border-radius: 10px; background: var(--now); color: var(--aura-on-volt); font-size: 12px; font-weight: 600; font-style: normal; text-align: center; }
+.mobile-brand {
+  position: fixed;
+  inset: 0 var(--app-gutter) auto;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--top-control-height) + env(safe-area-inset-top, 0px));
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 64px 10px;
+  border-bottom: 1px solid var(--bd);
+  background: var(--sf);
+  color: var(--tx);
+}
+.mobile-brand-lockup { display: flex; align-items: center; justify-content: center; flex: none; gap: 6px; min-width: 0; white-space: nowrap; }
+.mobile-brand .nowra-logo { width: 28px; height: 28px; flex: none; border-radius: 7px; }
+.mobile-brand .brand-name { font-size: 18px; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+.mobile-brand .brand-name small { display: none; }
+#mobile-more-toggle, #topProfile { position: fixed; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 40; width: 44px; height: 44px; padding: 10px; color: var(--tx); }
+#mobile-more-toggle { left: calc(var(--app-gutter) + 8px); border-color: transparent; background: transparent; }
+#mobile-more-toggle.on { background: var(--aura-selected); }
+#topProfile { right: calc(var(--app-gutter) + 8px); border-radius: 50%; background: var(--sf); }
+.profile-alert-dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border: 2px solid var(--sf); border-radius: 50%; background: var(--ac); }
+#main { min-width: 0; margin: 0; padding: calc(var(--top-control-height) + env(safe-area-inset-top, 0px) + 20px) 16px calc(var(--bottom-nav-height) + var(--bottom-safe-area) + 40px + var(--mobile-keyboard-offset, 0px)); }
+#main > .w { width: 100%; min-width: 0; max-width: var(--app-content-width); margin-inline: auto; }
 .w > * { min-width: 0; }
-.w > * + * { margin-top: 24px; }
-.head, .clean-head, .lab-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.w > * + * { margin-top: 20px; }
+.head, .clean-head, .lab-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .head p, .clean-head p, .lab-heading p { margin: 6px 0 0; color: var(--mu); }
 .head > div { min-width: 0; }
 .head > button { flex: none; }
@@ -52,48 +76,47 @@ body > aside {
 .between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .row, .compact-actions, .future-actions, .journey-actions, .win-actions, .glory-links, .nxnav, .nxgroup { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .g:not(.b) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.cols, .clean-layout, .win-layout, .settings-grid, .academic-grid, .future-split, .f2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
-.cards, .future-career-grid, .career-grid, .lab-resources, .conn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.cols, .clean-layout, .win-layout, .settings-grid, .academic-grid, .future-split, .f2, .cards, .future-career-grid, .career-grid, .lab-resources, .conn-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; }
 .stack, .studio-stack, .settings-form, .academic-form, .growth-form { display: grid; gap: 16px; }
 .w2, .f2 > .w2 { grid-column: 1 / -1; }
-.return-bar { display: flex; gap: 8px; }
-.return-bar button { width: 44px; padding: 10px; background: transparent; }
-.w > .return-bar + * { margin-top: 8px; }
-.return-bar svg, .app-back svg { width: 20px; height: 20px; }
-#topProfile, #aura-bell { position: fixed; top: 12px; z-index: 40; width: 44px; height: 44px; padding: 10px; border-radius: 50%; }
-#topProfile { right: 24px; background: var(--sf); color: var(--tx); }
-#aura-bell { right: 80px; background: var(--bg); border-color: transparent; }
-#aura-bell em { position: absolute; top: 5px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); border: 1px solid var(--bg); }
-button.ai-quick { position: fixed; left: auto; top: auto; right: 24px; bottom: 24px; z-index: 45; display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 148px; max-width: calc(100vw - 40px); height: 48px; padding: 12px 20px; border: 1px solid #344bc4; border-radius: 24px; background: #344bc4; color: #ffffff; box-shadow: var(--aura-shadow); font-size: 14px; font-weight: 600; white-space: nowrap; touch-action: manipulation; cursor: pointer; }
-button.ai-quick:hover:not(:disabled) { background: #293ca6; border-color: #293ca6; }
-body:has(.ai-quick:not([hidden])) #main { padding-bottom: 96px; }
-body:has(#onboard:not([hidden])) :is(#topProfile, #aura-bell, .ai-quick) { visibility: hidden; }
-
-@media (max-width: 1023px) {
-  body > aside { inset: auto 0 0; width: 100%; height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px)); padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); border-right: 0; border-top: 1px solid var(--bd); overflow: visible; }
-  body > aside > .brand { display: none; }
-  #nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; height: 100%; }
-  #nav button { flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 6px 2px; text-align: center; font-size: 12px; }
-  #nav em { position: absolute; top: 2px; right: 8px; margin: 0; }
-  .mobile-brand { position: fixed; inset: 0 0 auto; z-index: 25; display: flex; height: var(--top-control-height); padding: 12px 20px; padding-right: 128px; border-bottom: 1px solid var(--bd); background: var(--sf); }
-  .mobile-brand .nowra-logo { width: 34px; height: 34px; }
-  .mobile-brand .brand-name { font-size: 18px; }
-  .mobile-brand .brand-name small { font-size: 9px; margin-top: 3px; }
-  #main { margin-left: 0; padding: calc(var(--top-control-height) + 24px) 20px calc(var(--bottom-nav-height) + 32px + env(safe-area-inset-bottom, 0px)); }
-  #topProfile { right: 16px; }
-  #aura-bell { right: 68px; background: var(--sf); }
-  button.ai-quick { right: 20px; bottom: calc(var(--bottom-nav-height) + 16px + env(safe-area-inset-bottom, 0px)); }
-  body:has(.ai-quick:not([hidden])) #main { padding-bottom: calc(var(--bottom-nav-height) + 80px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (max-width: 767px) {
-  #main { padding-inline: 16px; padding-top: calc(var(--top-control-height) + 20px); }
-  .mobile-brand { padding-inline: 16px; padding-right: 128px; }
-  .cols, .clean-layout, .win-layout, .settings-grid, .academic-grid, .future-split, .f2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .w > * + * { margin-top: 20px; }
-  .head, .clean-head, .lab-heading { gap: 12px; }
-}
+/* The explicit grid row keeps the larger circle centered without growing the bar. */
+#nav button.ai-quick { position: relative; inset: auto; align-self: center; justify-self: center; flex-direction: row; gap: 0; width: 88px; min-width: 88px; max-width: none; height: 88px; min-height: 88px; padding: 16px; border: 3px solid var(--sf); border-radius: 50%; background: #344bc4; color: #fff; box-shadow: 0 4px 12px rgb(18 28 45 / .18); touch-action: manipulation; }
+#nav button.ai-quick:hover:not(:disabled) { background: #293ca6; }
+#nav button.ai-quick.on { outline: 2px solid var(--ac); outline-offset: 2px; }
+#nav button.ai-quick:focus-visible { outline: 3px solid var(--aura-focus); outline-offset: 3px; }
+#nav .ai-quick-logo { display: block; width: 40px; height: 40px; border-radius: 10px; }
+#nav .ai-quick-label { display: none; }
+body:has(#onboard:not([hidden])) :is(#topProfile, .ai-quick, #mobile-more-toggle) { visibility: hidden; }
+html { scroll-padding-top: calc(var(--top-control-height) + env(safe-area-inset-top, 0px) + 16px); scroll-padding-bottom: calc(var(--bottom-nav-height) + var(--bottom-safe-area) + 40px + var(--mobile-keyboard-offset, 0px)); }
+#main :is(input, textarea, select, button) { scroll-margin-block: 16px; }
+.profile-notifications .a32-row { padding-block: 0; }
+/* Native modal semantics keep the background inert while the menu is open. */
+.mobile-more-drawer { position: fixed; inset: 0 auto 0 var(--app-gutter); width: min(336px, calc(min(100vw, var(--app-width)) - 32px)); height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; overflow: hidden; border: 0; border-right: 1px solid var(--bd); border-radius: 0; background: var(--sf); color: var(--tx); }
+.mobile-more-drawer[open] { display: flex; flex-direction: column; animation: nowra-menu-enter 180ms ease-out; }
+.mobile-more-drawer::backdrop { background: rgb(12 19 32 / .52); }
+.mobile-more-head { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 16px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; border-bottom: 1px solid var(--bd); }
+.mobile-more-head h2 { margin: 0; font-size: 20px; }
+.mobile-more-head button { width: 44px; padding: 10px; background: transparent; border-color: transparent; }
+.mobile-more-content { flex: 1; min-height: 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+.mobile-more-content .card { padding: 16px; }
+.mobile-more-content .a32-list { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.mobile-more-content .a32-list + .a32-list { margin-top: 24px; }
+.mobile-more-content .a32-list h2 { margin: 0 8px 8px; color: var(--mu); font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .025em; }
+.extra-tool-row { gap: 12px; }
+.extra-tool-row > .a32-copy { flex: 1; min-width: 0; }
+.extra-tool-row > .extra-tool-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--soft); color: var(--ac); }
+.mobile-more-content .extra-tool-row { padding: 12px 8px; border: 0; border-radius: 10px; }
+.mobile-more-content .extra-tool-row strong { font-size: 14px; font-weight: 500; }
+.mobile-more-content .extra-tool-row small { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+.mobile-more-content .extra-tool-row.on { background: var(--aura-selected); }
+.mobile-more-content .premium-tool-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mobile-more-content > * + * { margin-top: 16px; }
+html.nowra-menu-open { overflow: hidden; }
+body.nowra-menu-open { position: fixed; top: var(--menu-scroll-top, 0px); left: var(--app-gutter); width: min(100%, var(--app-width)); overflow: hidden; }
+@keyframes nowra-menu-enter { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @media (max-width: 359px) {
-  .mobile-brand .brand-name small { letter-spacing: 0; }
+  .mobile-brand .nowra-logo { width: 24px; height: 24px; }
+  .mobile-brand .brand-name { font-size: 16px; }
   #nav { gap: 0; }
   #nav button { font-size: 11px; }
 }
