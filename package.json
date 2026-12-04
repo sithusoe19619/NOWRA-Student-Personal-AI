@@ -1,0 +1,11 @@
+{
+  "name": "nowra-ui-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.cjs",
+    "test:ui": "node --test tests/test_ui.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

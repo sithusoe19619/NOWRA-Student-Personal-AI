@@ -1,0 +1,14 @@
+
+html body #main .w>.head.premium-tools-head{background:linear-gradient(110deg,#344bc4,#283b9c)!important;border:2px solid #171c2c!important;border-radius:16px!important;box-shadow:3px 4px 0 #171c2c!important;padding:20px!important;margin-bottom:18px!important}
+html body #main .premium-tools-head h1{color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:30px!important;line-height:1.15!important;text-shadow:none!important}
+html body #main .premium-group .premium-tool-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+html body #main .premium-group .tool-entry{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;position:relative!important;min-height:100px!important;padding:12px!important;background:#f6f7f9!important;border:1px solid #d3cadb!important;border-radius:12px!important;box-shadow:none!important;text-align:left!important}
+html body #main .premium-group .tool-entry strong{color:#171c2c!important;-webkit-text-fill-color:#171c2c!important;font-size:15px!important;line-height:1.3!important;word-break:normal!important;overflow-wrap:normal!important}
+html body #main .premium-group .premium-tool-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;background:var(--tool-wash)!important;border-radius:8px!important;color:var(--tool-ink)!important}
+html body #main .premium-group .premium-tool-icon svg{stroke:var(--tool-ink)!important;width:22px!important;height:22px!important}
+html body #main .premium-group .premium-chevron{position:absolute!important;right:12px!important;top:17px!important;color:var(--tool-ink)!important;-webkit-text-fill-color:var(--tool-ink)!important}
+html body #main .premium-group[data-group=Education]{--tool-ink:#344bc4;--tool-wash:#ece6fa}html body #main .premium-group[data-group=Career]{--tool-ink:#854500;--tool-wash:#eef1f6}html body #main .premium-group[data-group=Connections]{--tool-ink:#17604e;--tool-wash:#e2f1e9}html body #main .premium-group[data-group=Learning]{--tool-ink:#24558c;--tool-wash:#e6effa}
+html body #main .premium-group[hidden],html body #main .premium-group .tool-entry[hidden]{display:none!important}
+
+html:where([data-theme=dark]) body #main .premium-group .tool-entry{background:#252a38!important;border:1px solid #626e85!important;}
+html:where([data-theme=dark]) body #main .premium-group .tool-entry strong{color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}

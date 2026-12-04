@@ -1,0 +1,10 @@
+
+:root,:root[data-theme=light],:root[data-theme=dark]{--bg:#eef1f6;--sf:#f6f7f9;--tx:#171c2c;--mu:#51465f;--bd:#d3cadb;--ac:#344bc4;--onac:#fff;--soft:#ece6fa;--now:#b9f547;--ink:#171c2c;--onink:#fff;--title:#171c2c;--ok:#176a48;color-scheme:light!important}
+html body,html body #main{background:var(--bg)!important;color:var(--tx)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:16px!important;line-height:1.55!important}
+html body #main :is(h1,h2,h3,h4){font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif!important;letter-spacing:-.025em!important;line-height:1.2!important;font-weight:800!important;text-shadow:none!important;overflow-wrap:anywhere}
+html body #main h1{font-size:clamp(30px,5vw,38px)!important}html body #main h2{font-size:clamp(22px,4vw,27px)!important}html body #main h3{font-size:19px!important}html body #main h4{font-size:17px!important}
+html body #main :is(p,label,li){font-size:16px!important;line-height:1.5!important}html body #main small{font-size:14px!important;line-height:1.4!important}html body #main :is(button,input,select,textarea){font-family:Figtree,system-ui,sans-serif!important;font-size:16px!important;line-height:1.35!important;max-width:100%;text-shadow:none!important}html body #main button{overflow-wrap:anywhere}html body #main :is(input:not([type=checkbox]),select,textarea){background:#f6f7f9!important;color:#171c2c!important;-webkit-text-fill-color:#171c2c!important;border-color:#b6aabd!important;min-width:0}html body #main :is(input,textarea)::placeholder{color:#62566e!important;opacity:1}
+html body #main .ux-tabs button{font-size:14px!important}html body #nav button{font-family:Figtree,system-ui,sans-serif!important;font-size:12px!important;line-height:1.25!important}
+
+html:where([data-theme=dark]) body #main :is(input:not([type=checkbox]),select,textarea){background:#252a38!important;color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main :is(input,textarea)::placeholder{color:#f5f6fa!important;}

@@ -1,0 +1,31 @@
+{
+  "scope": "UI only; existing navigation, feature controls, form hooks, backend, and workflows preserved",
+  "active_stylesheets": 6,
+  "backend_tests_passed": 51,
+  "frontend_tests_passed": 17,
+  "screen_and_alias_states": 42,
+  "visual_snapshot_count": 420,
+  "viewport_widths": [
+    360,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "additional_visual_states": [
+    "320px with 20px reading size",
+    "empty chat",
+    "failed message with retry",
+    "long conversation and unbroken text",
+    "study draft",
+    "plan selection",
+    "active quiz"
+  ],
+  "validation_method": "Static DOM snapshots rendered with macOS WebKit Quick Look; interaction and persistence regression tests run with jsdom",
+  "limitation": "Live Chrome/browser automation was unavailable in this session; static renders do not validate the mobile software keyboard or actual browser focus behavior",
+  "rollback_snapshot": "/private/tmp/nowra-ui-redesign-0_4q5y_u/frontend-before.tar.gz"
+}

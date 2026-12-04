@@ -1,0 +1,16 @@
+
+html body #main .cert-choice.issuer-themed{background:var(--issuer-wash)!important;border:1px solid var(--issuer-accent)!important;border-inline-start:5px solid var(--issuer-accent)!important;border-radius:12px!important;padding:14px!important;min-width:0;box-shadow:none!important;overflow:hidden;color:#171c2c!important}
+html body #main .issuer-themed .issuer-label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px;color:var(--issuer-ink)!important}
+html body #main .issuer-themed .issuer-label strong{color:var(--issuer-ink)!important;font-size:15px!important;line-height:1.35;overflow-wrap:normal}
+html body #main .issuer-themed .issuer-label small{background:#fff!important;border:1px solid var(--issuer-accent);border-radius:5px;padding:3px 7px;color:var(--issuer-ink)!important;font-size:12px!important}
+html body #main .issuer-themed h3{color:var(--issuer-ink)!important;-webkit-text-fill-color:var(--issuer-ink)!important;font-size:19px!important;line-height:1.25!important;overflow-wrap:break-word!important;word-break:normal!important;margin:0 0 8px!important}
+html body #main .issuer-themed p{color:#171c2c!important;-webkit-text-fill-color:#171c2c!important;font-size:15px!important}
+html body #main .issuer-themed .future-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important}
+html body #main .issuer-themed .future-actions :is(a,button){background:#fff!important;color:var(--issuer-ink)!important;-webkit-text-fill-color:var(--issuer-ink)!important;border:1px solid var(--issuer-accent)!important;border-radius:8px!important;font-size:14px!important;min-height:44px;white-space:normal;overflow-wrap:normal!important;box-shadow:none!important;padding:9px 12px!important}
+html body #main .issuer-themed .future-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+@media(max-width:480px){html body #main .route-item{min-width:0;gap:8px!important}html body #main .route-content{min-width:0}html body #main .issuer-themed .future-actions :is(a,button){flex:1 1 120px;max-width:100%}}
+
+html:where([data-theme=dark]) body #main .cert-choice.issuer-themed{color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main .issuer-themed .issuer-label small{background:#252a38!important;}
+html:where([data-theme=dark]) body #main .issuer-themed p{color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main .issuer-themed .future-actions :is(a,button){background:#252a38!important;}

@@ -1,0 +1,12 @@
+
+html body #main .modern-career.simple-career{background:#b9f547!important;border:2px solid #181818!important;box-shadow:4px 4px 0 #181818!important;border-radius:26px!important}
+html body #main .modern-career.simple-career .b{background:#f6f7f9!important;color:#181818!important;border:2px solid #181818!important}
+html body #main .simple-career .modern-ring b{background:#b9f547!important}
+html body #main .lab-home .lab-quiz{background:#b9f547!important;border:2px solid #181818!important;box-shadow:3px 3px 0 #181818!important}
+html body #main .lab-home .lab-quiz button{background:#f6f7f9!important;color:#181818!important;border:2px solid #181818!important}
+html body #main .unified-plan .modern-career{background:#b9f547!important;border:2px solid #181818!important}
+html body #main .unified-plan .modern-career .b{background:#f6f7f9!important;border:1px solid #181818!important}
+
+html:where([data-theme=dark]) body #main .modern-career.simple-career .b{background:#252a38!important;color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main .lab-home .lab-quiz button{background:#252a38!important;color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main .unified-plan .modern-career .b{background:#252a38!important;}

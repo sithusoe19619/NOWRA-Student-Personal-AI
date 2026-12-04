@@ -1,0 +1,84 @@
+
+:root{--refined-font:Atkinson Hyperlegible,Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html body{font-family:var(--refined-font)!important;letter-spacing:0.005em}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.card,.aura-panel){background:var(--aura-surface)!important;color:var(--aura-text)!important;--tx:var(--aura-text);--mu:var(--aura-muted);--title:var(--aura-text);border:1px solid var(--aura-border)!important;border-radius:16px!important;box-shadow:none!important;text-shadow:none!important}
+html body #main#main#main#main#main#main#main#main :is(button,input,select,textarea){font-family:var(--refined-font)!important;box-shadow:none!important;text-shadow:none!important;letter-spacing:normal!important}
+html body #main#main#main#main#main#main :is(button:not(.plan-day),select,input:not([type=checkbox]):not([type=radio]),textarea){min-height:44px;border-radius:10px!important}
+html body #main#main#main#main :is(h1,h2,h3){line-height:1.25!important;letter-spacing:-.02em!important;text-shadow:none!important;overflow-wrap:break-word}
+html body #main#main#main#main :is(p,li){line-height:1.55!important}
+html body #main#main#main#main .a35-session{gap:8px!important}
+html body #main#main#main#main .a35-session small{line-height:1.45!important}
+html body #main#main#main#main .a35-progress progress{height:8px!important;border-radius:999px!important;overflow:hidden;accent-color:#168567}
+html body #main#main#main#main .a35-progress progress::-webkit-progress-bar{background:var(--aura-soft);border-radius:999px}
+html body #main#main#main#main .a35-progress progress::-webkit-progress-value{background:#168567;border-radius:999px}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main[data-page="Arena"] button[data-arena-answer]{min-height:56px!important;border-radius:12px!important;background:var(--aura-surface)!important;color:var(--aura-text)!important;-webkit-text-fill-color:var(--aura-text)!important;border:1px solid var(--aura-border)!important;box-shadow:none!important;text-align:left!important;padding:12px 16px!important;white-space:normal!important;line-height:1.4!important}
+html body #main#main#main#main .glory-answers{gap:8px!important}
+html body #nav#nav#nav button{box-shadow:none!important;text-shadow:none!important}
+@media(max-width:600px){html body #main#main#main#main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important}html body #main#main#main#main .a11-toolbar{gap:8px!important}html body #main#main#main#main .a11-bulk button{flex:1 1 100px!important;min-width:0!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep reading text, field values, and hints visually distinct. */
+html body #main :is(p,li){
+  font-weight:400!important;
+}
+html body #main label{
+  font-weight:500!important;
+  line-height:1.5;
+}
+html body #main :is(input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),select,textarea){
+  font-size:var(--reading-size,16px)!important;
+  font-weight:400!important;
+  line-height:1.5!important;
+}
+html body #main :is(input,textarea)::placeholder,
+html body dialog :is(input,textarea)::placeholder{
+  color:var(--aura-muted)!important;
+  -webkit-text-fill-color:var(--aura-muted)!important;
+  font-size:.95em!important;
+  font-weight:400!important;
+  opacity:1!important;
+}
+html body #main :is(button.b,.app-back){
+  font-weight:600!important;
+  line-height:1.4;
+}
+html body #main :is(input,select,textarea):disabled{
+  cursor:not-allowed;
+}
+html body dialog{
+  color:var(--aura-text);
+  background:var(--aura-surface);
+  border:1px solid var(--aura-border);
+  line-height:1.55;
+}
+html body dialog::backdrop{
+  background:rgb(17 21 31 / .4);
+}
+
+/* Compact professional surfaces and responsive controls. */
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .w{max-width:1080px!important;min-width:0!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.card,.aura-panel){padding:14px!important;margin-block:8px!important;border-radius:14px!important;min-width:0!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .head{margin-bottom:12px!important;min-width:0!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .head h1{font-size:clamp(24px,5vw,30px)!important;line-height:1.2!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.card,.aura-panel) h2{font-size:18px!important;line-height:1.3!important;margin-block:0 8px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .ux-tabs{gap:4px!important;margin-bottom:12px!important;grid-auto-columns:minmax(0,1fr)}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .ux-tabs button{font-size:13px!important;padding:8px 4px!important;line-height:1.2!important;min-width:0!important;min-height:44px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.a11-toolbar,.a11-bulk,.a35-actions,.a33-bar){gap:6px!important;flex-wrap:wrap!important;min-width:0!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.a11-bulk,.a35-actions) button{flex:1 1 104px!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.25!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .a35-session{grid-template-columns:44px minmax(0,1fr)!important;gap:6px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .a35-session>.a35-select{font-size:0!important;flex-shrink:0!important;writing-mode:horizontal-tb!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .a35-session>div{min-width:0!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .a35-progress{gap:6px!important;margin:8px 0!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .aura24-metrics{gap:6px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .aura24-metrics span{line-height:1.35!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .aura-cert-grid{gap:8px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main a.aura-cert-tile{min-width:0!important;overflow-wrap:anywhere!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--aura-focus)!important;outline-offset:2px!important}
+@media(max-width:600px){
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .w{padding-inline:12px!important;box-sizing:border-box!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.card,.aura-panel){padding:12px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-grid-new{gap:3px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-grid-new .plan-day{min-width:0!important;padding:4px 2px!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-day .a132-count{font-size:10px!important}
+}
+@media(max-width:360px){html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .ux-tabs{grid-auto-flow:row!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}

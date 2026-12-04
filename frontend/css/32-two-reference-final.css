@@ -1,0 +1,15 @@
+
+html body #main .premium-group[data-group=Career]{--tool-ink:#854500;--tool-wash:#eef1f6}
+html body #main .premium-group[data-group=Connections]{--tool-ink:#17604e;--tool-wash:#e2f1e9}
+html body #main .premium-group[data-group=Learning]{--tool-ink:#24558c;--tool-wash:#e6effa}
+html body #main .premium-group[data-group=Education]{--tool-ink:#344bc4;--tool-wash:#ece6fa}
+html body #main:not([data-page=Today]) .w>.head.premium-tools-head{background:linear-gradient(110deg,#344bc4,#283b9c)!important;border:2px solid #171c2c!important;border-radius:16px!important;box-shadow:3px 4px 0 #171c2c!important;padding:20px!important}
+html body #main .premium-group .tool-entry{box-shadow:none!important;min-height:98px!important;border-radius:12px!important;padding:12px!important;gap:10px!important}
+html body #main .premium-group h2{font-size:20px!important;margin:0 0 4px!important}
+html body #main .premium-group .tool-entry strong{font-size:15px!important;text-align:left;white-space:normal!important}
+html body #main .premium-tool-icon{width:38px;height:38px;border-radius:8px}
+html body #main .premium-search input{border-radius:9px!important}
+html body #main[data-page=Today] .modern-career.simple-career{background:linear-gradient(110deg,#344bc4,#32788a)!important}
+html body #main[data-page=Today] .modern-career.simple-career::after{display:none!important}
+html body #nav button.on{border:0!important;box-shadow:none!important}
+

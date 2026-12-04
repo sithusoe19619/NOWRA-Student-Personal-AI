@@ -1,0 +1,7 @@
+
+html body input[type=checkbox],html body #main#main .compact-path label.path-topic input[type=checkbox]{accent-color:#b9f547!important;appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;place-items:center!important;flex:none!important}
+html body #main#main .compact-path label.path-topic input[type=checkbox]:checked,html body #main#main input[type=checkbox]:checked,html body input[type=checkbox]:checked{background:#b9f547 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' fill='none' stroke='%23151827' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/85% 85% no-repeat!important;border-color:#151827!important}
+html body #main#main .compact-path label.path-topic input[type=checkbox]:checked::after,html body #main#main input[type=checkbox]:checked::after,html body input[type=checkbox]:checked::after{content:none!important;display:none!important}
+html body #nav#nav#nav#nav button.on,html body #topProfile#topProfile#topProfile{background:#344bc4!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #nav#nav#nav#nav button.on :is(svg,svg *,span),html body #topProfile#topProfile#topProfile :is(svg,svg *){color:#fff!important;stroke:#fff!important;fill:none!important;-webkit-text-fill-color:#fff!important;opacity:1!important;visibility:visible!important}
+

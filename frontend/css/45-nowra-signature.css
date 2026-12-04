@@ -1,0 +1,15 @@
+
+:root{--a-bg:#f6f7f9;--a-surface:#fff;--a-text:#171c2c;--a-muted:#566178;--a-border:#d0d5dd;--a-select:#344bc4;--a-selected:#fff;--a-select-border:#344bc4;--bg:#f6f7f9;--sf:#fff;--tx:#171c2c;--mu:#566178;--bd:#d0d5dd;--ac:#344bc4;--onac:#fff;--soft:#e9edf4;--ok:#168567;--now:#b9f547;--a-hero:#283b9c;--a-hero-text:#fff}
+:root[data-theme=dark]{--a-bg:#191d29;--a-surface:#252a38;--a-text:#f5f6fa;--a-muted:#bdc5d6;--a-border:#626e85;--a-select:#344bc4;--a-selected:#fff;--a-select-border:#8294ff;--ac:#a8b8ff;--onac:#171c2c;--ok:#69d8ae;--soft:#303b59;--a-hero:#283b9c;--a-hero-text:#fff}
+html body #nav#nav#nav#nav#nav button.on,html body #topProfile#topProfile#topProfile#topProfile{background:#344bc4!important;color:white!important;border-color:#344bc4!important;-webkit-text-fill-color:white!important}
+html body #nav#nav#nav#nav#nav button.on :is(svg,svg *,span),html body #topProfile#topProfile#topProfile#topProfile :is(svg,svg *){color:white!important;stroke:white!important;-webkit-text-fill-color:white!important}
+html body #main#main#main#main#main#main#main :is(.lab-heading,.lab-quiz,.premium-arena .head){background:radial-gradient(circle at 85% 20%,#ffffff18 1px,transparent 1.5px) 0 0/8px 8px,linear-gradient(120deg,#283b9c,#344bc4)!important;color:white!important;border:0!important;box-shadow:none!important}
+html body #main#main#main#main#main#main#main :is(.lab-heading,.lab-quiz,.premium-arena .head) :is(h1,h2,p,small){color:white!important;-webkit-text-fill-color:white!important}
+html body #main#main#main#main#main#main#main :is(.ux-tabs button.selected,.chips button.on,.plan-day.chosen){background:#344bc4!important;color:white!important;-webkit-text-fill-color:white!important;border-color:var(--a-select-border)!important}
+html body #main#main#main#main#main#main#main .plan-day.chosen b{color:white!important;-webkit-text-fill-color:white!important}
+html body #main#main#main#main#main#main#main .modern-ring{background:conic-gradient(#b9f547 var(--pct,0%),#7584c2 0)!important;border:0!important;box-shadow:none!important;padding:6px!important}
+html body #main#main#main#main#main#main#main .modern-ring b{background:#283b9c!important;color:white!important;-webkit-text-fill-color:white!important;border:0!important;box-shadow:none!important}
+html body #main#main#main#main#main#main#main .modern-ring::before,html body #main#main#main#main#main#main#main .modern-ring::after{display:none!important}
+html body #main#main#main#main#main#main#main :is(button.b,a.b,button.lab-primary):not(.g):not(.o):not(.danger):not(.pref-danger):not(.plan-reset):not(.win-delete):not(.win-secondary):not(.right):not(.wrong){background:#b9f547!important;color:#171c2c!important;-webkit-text-fill-color:#171c2c!important;border-color:#c6a52e!important;box-shadow:none!important}
+html body #main#main#main#main#main#main#main .lab-quiz button,html body #main#main#main#main#main#main#main #arenaStart{background:#b9f547!important;color:#171c2c!important;-webkit-text-fill-color:#171c2c!important;border-color:#c6a52e!important}
+

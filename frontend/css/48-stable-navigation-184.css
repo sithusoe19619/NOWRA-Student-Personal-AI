@@ -1,0 +1,5 @@
+
+html body #nav#nav,html body #nav#nav :is(button,svg,span,em),html body #nav#nav button::before,html body #nav#nav button::after{animation:none!important;transition:none!important;transform:none!important;filter:none!important;-webkit-tap-highlight-color:transparent}
+html body #nav#nav button:active{transform:none!important;filter:none!important}
+html body #main .calendar-pro .newcal,html body #main .clean-task.finished{animation:none!important}
+@media(hover:none){html body #nav#nav button:hover{transform:none!important;filter:none!important}}

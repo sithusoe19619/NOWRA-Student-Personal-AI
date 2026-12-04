@@ -1,0 +1,24 @@
+
+
+html body{background:var(--bg)!important;color:var(--tx)!important}
+html body #onboard#onboard#onboard{background:var(--bg)!important;color:var(--tx)!important}
+html body #onboard#onboard#onboard .auth{background:var(--sf)!important;color:var(--tx)!important;border:1px solid var(--bd);box-shadow:none!important}
+html body #onboard#onboard#onboard :is(h1,h2,label,p,small){color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html body #onboard#onboard#onboard :is(input,select,textarea){background:var(--soft)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border-color:var(--bd)!important}
+html body #onboard#onboard#onboard input::placeholder{color:var(--mu)!important}
+html body #onboard#onboard#onboard button{background:var(--neon)!important;color:var(--neon-ink)!important;-webkit-text-fill-color:var(--neon-ink)!important}
+html body #onboard#onboard#onboard button.secondary{background:var(--soft)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.profile-banner,.profile-identity){background:var(--sf)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .profile-identity h2{background:transparent!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .profile-identity p{background:transparent!important;color:var(--mu)!important;-webkit-text-fill-color:var(--mu)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.plan-day:not(.chosen),.plan-month button,.plan-tools button:not(.on),.chips button:not(.on)){background:var(--soft)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border-color:var(--bd)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-day:not(.chosen)>b{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-day.chosen{background:#344bc4!important;color:white!important;border-color:#9caeff!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-day.chosen>b{color:white!important;-webkit-text-fill-color:white!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-event{background:var(--sf)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border-left:2px solid #8294ff}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main .plan-event.finished{border-left-color:var(--neon)}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:var(--sf)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border-color:var(--bd)!important}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(input,textarea)::placeholder{color:var(--mu)!important;opacity:1}
+html body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.card,.plan-board){border-color:var(--bd)!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main#main#main#main#main#main#main#main#main :is(.card,.plan-board){background-color:var(--sf)!important}
+html body :is(button,a,input,select,textarea):focus-visible{outline:2px solid #8294ff!important;outline-offset:2px}

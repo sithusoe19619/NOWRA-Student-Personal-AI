@@ -1,0 +1,31 @@
+
+html body #main[data-page="Arena"] .w{max-width:760px!important}
+html body #main[data-page="Arena"] .w>.head{background:#eef1f6!important;color:#181818!important;border:0!important;box-shadow:none!important;padding:18px 4px!important;margin:0 0 12px!important;order:-1}
+html body #main[data-page="Arena"] .w>.head :is(h1,h2,h3,p,small){color:#181818!important;-webkit-text-fill-color:#181818!important;text-shadow:none!important;opacity:1!important}
+html body #main[data-page="Arena"] .card{background:#eef1f6!important;color:#181818!important;--tx:#181818;--mu:#51483d;--title:#181818;border:2px solid #181818!important;border-radius:14px!important;box-shadow:3px 3px 0 #181818!important;padding:20px!important}
+html body #main[data-page="Arena"] .card :is(h1,h2,h3,h4,p,small,strong,b,label){color:#181818!important;-webkit-text-fill-color:#181818!important;text-shadow:none!important;opacity:1!important}
+html body #main[data-page="Arena"] .card.glory-hero{background:#eef1f6!important;color:#181818!important;--tx:#181818;--mu:#51483d;--title:#181818;display:flex!important;flex-wrap:nowrap!important;gap:16px!important;align-items:center!important}
+html body #main[data-page="Arena"] .card.glory-hero:after{display:none!important}
+html body #main[data-page="Arena"] .card.glory-hero :is(h1,h2,h3,h4,p,small,strong,b,label){color:#181818!important;-webkit-text-fill-color:#181818!important;line-height:1.5!important}
+html body #main[data-page="Arena"] .card.glory-hero h2{color:#181818!important;-webkit-text-fill-color:#181818!important;font-size:26px!important;margin:0 0 4px!important}
+html body #main[data-page="Arena"] .card.glory-hero .glory-icon{width:84px!important;height:84px!important;flex:0 0 84px!important;object-fit:contain!important;background:#eef1f6!important;border-radius:12px!important;padding:8px!important}
+html body #main[data-page="Arena"] .card .b{background:#b9f547!important;color:#181818!important;-webkit-text-fill-color:#181818!important;border:2px solid #181818!important;border-radius:8px!important;min-height:48px!important;font-weight:800!important;text-shadow:none!important;box-shadow:2px 2px 0 #181818!important}
+html body #main[data-page="Arena"] #arenaStart{width:100%!important;margin-top:12px!important}
+html body #main[data-page="Arena"] .card .b.g{background:#eef1f6!important;color:#181818!important;-webkit-text-fill-color:#181818!important}
+html body #main[data-page="Arena"] .card .b.g:hover{background:#b9f547!important}
+html body #main[data-page="Arena"] .b:focus-visible{outline:3px solid #181818!important;outline-offset:3px!important}
+html body #main[data-page="Arena"] .app-back{background:#eef1f6!important;color:#181818!important;border:2px solid #181818!important}
+html body #main[data-page="Arena"] .app-back *{color:#181818!important}
+@media(max-width:480px){html body #main[data-page="Arena"] .card{padding:16px!important}html body #main[data-page="Arena"] .card.glory-hero .glory-icon{width:64px!important;height:64px!important;flex-basis:64px!important}html body #main[data-page="Arena"] .card.glory-hero h2{font-size:23px!important}}
+
+html:where([data-theme=dark]) body #main[data-page="Arena"] .w>.head{background:#252a38!important;color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .w>.head :is(h1,h2,h3,p,small){color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card{background:#252a38!important;color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card :is(h1,h2,h3,h4,p,small,strong,b,label){color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card.glory-hero{background:#252a38!important;color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card.glory-hero :is(h1,h2,h3,h4,p,small,strong,b,label){color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card.glory-hero h2{color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card.glory-hero .glory-icon{background:#252a38!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .card .b.g{background:#252a38!important;color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .app-back{background:#252a38!important;color:#f5f6fa!important;}
+html:where([data-theme=dark]) body #main[data-page="Arena"] .app-back *{color:#f5f6fa!important;}

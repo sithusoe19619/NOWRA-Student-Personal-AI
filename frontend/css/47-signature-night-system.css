@@ -1,0 +1,13 @@
+
+:root[data-theme=dark]{--bg:#191d29;--sf:#252a38;--tx:#f5f6fa;--mu:#bdc5d6;--bd:#626e85;--ac:#a8b8ff;--onac:#171c2c;--soft:#303746;--now:#b9f547;--ok:#69d8ae;--ink:#171c2c;--onink:#fff;--a-bg:var(--bg);--a-surface:var(--sf);--a-text:var(--tx);--a-muted:var(--mu);--a-border:var(--bd);color-scheme:dark}
+html[data-theme=dark] body :is(.card,.plan-board,.nowra-reset-dialog){background-color:var(--sf)!important;color:var(--tx)!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main :is(.ux-tabs button:not(.selected),.chips button:not(.on),.plan-day:not(.chosen),.b.g){background:var(--soft)!important;color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;border-color:var(--bd)!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main :is(.ux-tabs button.selected,.chips button.on,.plan-day.chosen){background:#344bc4!important;color:white!important;-webkit-text-fill-color:white!important;border-color:#8294ff!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main :is(.ux-tabs button.selected,.chips button.on,.plan-day.chosen) :is(b,span,svg){color:white!important;-webkit-text-fill-color:white!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main :is(.plan-reset,.pref-danger,.danger,.win-delete){color:#ff9aa9!important;-webkit-text-fill-color:#ff9aa9!important;border-color:#ff9aa9!important;background:#30252e!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main :is(.plan-reset,.pref-danger,.danger,.win-delete) :is(span,b,svg){color:#ff9aa9!important;-webkit-text-fill-color:#ff9aa9!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main .plan-event{background:#303746!important;color:#f5f6fa!important;-webkit-text-fill-color:#f5f6fa!important}
+html[data-theme=dark] body #main#main#main#main#main#main#main#main .plan-event.finished{color:#69d8ae!important;-webkit-text-fill-color:#69d8ae!important}
+html[data-theme=dark] body input[type=checkbox]:not(:checked){background:#252a38!important;border-color:#a5afc2!important}
+html[data-theme=dark] body .nowra-reset-actions button[data-choice=reset]{background:#b42338!important;color:white!important;-webkit-text-fill-color:white!important}
+html[data-theme=dark] body .nowra-reset-notice button:not(:last-child){background:#b9f547!important;color:#171c2c!important;-webkit-text-fill-color:#171c2c!important}

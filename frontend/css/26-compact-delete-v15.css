@@ -1,0 +1,4 @@
+
+html body #main button.nowra-delete{display:inline-flex!important;align-items:center;justify-content:center;gap:4px;min-height:44px;width:auto!important;min-width:44px;max-width:100%;padding:6px 9px!important;border:1px solid #d8a5a9!important;border-radius:9px!important;background:#fff1f1!important;color:#9d2034!important;font-size:12px!important;font-weight:700!important;line-height:1.2!important;white-space:normal;box-shadow:none!important;flex-shrink:0}html body #main button.nowra-delete svg{width:15px;height:15px;flex:none;stroke:currentColor}html body #main button.nowra-delete:disabled{opacity:.55} 
+
+html:where([data-theme=dark]) body #main button.nowra-delete{background:#252a38!important;color:#f5f6fa!important;}

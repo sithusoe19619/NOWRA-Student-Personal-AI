@@ -1,0 +1,2 @@
+html body #topProfile{background:#eef1f6!important;color:#181818!important}html body #nav button[data-a="go:Coach"]{min-width:0}html body #nav button[data-a="go:Coach"] span{white-space:nowrap;font-size:clamp(10px,2.7vw,12px)}
+html:where([data-theme=dark]) body #topProfile{background:#252a38!important;color:#f5f6fa!important;}

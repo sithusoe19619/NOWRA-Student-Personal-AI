@@ -1,0 +1,25 @@
+
+:root{--motion-fast:150ms;--motion-page:190ms;--motion-ease:cubic-bezier(.2,.75,.25,1)}
+html body #main :is(button,a.b),html body #nav button,html body #topProfile{touch-action:manipulation;transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)!important;-webkit-tap-highlight-color:transparent}
+html body #main :is(button,a.b):active,html body #nav button:active,html body #topProfile:active{transform:scale(.98)}
+html body #main>.w.nowra-enter{animation:nowra-enter var(--motion-page) var(--motion-ease) both!important}
+@keyframes nowra-enter{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+html body #main .w{min-width:0;max-width:100%}
+html body #main :is(h1,h2,h3,p){overflow-wrap:break-word}
+html body #main :is(.lab-heading,.lab-quiz,.premium-arena .head){box-shadow:none!important}
+@media(max-width:760px){
+html body #main{padding-inline:clamp(12px,4vw,20px)!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+html body #main .w{padding-inline:0!important}
+html body #main .head{margin-bottom:16px!important}
+html body #main :is(.head h1,.lab-heading h1){font-size:clamp(24px,6.5vw,30px)!important;line-height:1.16!important}
+html body #main :is(.lab-quiz,.premium-arena .head,.lab-heading){padding:16px!important;margin-bottom:14px!important}
+html body #main .ux-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-bottom:14px!important}
+html body #main .ux-tabs button{flex:1 1 28%;min-width:0!important;min-height:44px!important;padding:8px 6px!important;font-size:clamp(12px,3.5vw,15px)!important;white-space:nowrap!important}
+html body #nav button{min-height:48px!important;gap:4px!important}
+html body #main .plan-grid-new .plan-day{aspect-ratio:1/1!important;min-height:0!important}
+html body #main :is(input,select,textarea){max-width:100%;font-size:max(16px,1em)}
+}
+html[data-reduce-motion=true] body #main>.w.nowra-enter{animation:none!important}
+html[data-reduce-motion=true] body :is(button,a.b){transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){html body #main>.w.nowra-enter{animation:none!important}html body :is(button,a.b){transition:none!important;transform:none!important}}
+

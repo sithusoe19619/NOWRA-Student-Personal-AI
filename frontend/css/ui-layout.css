@@ -1,0 +1,100 @@
+/* Scope the global frame to its actual root; page sections are never sidebars. */
+body > aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: var(--sidebar-width);
+  padding: 28px 16px;
+  border-right: 1px solid var(--bd);
+  background: var(--sf);
+  overflow-y: auto;
+}
+.brand, .mobile-brand { display: flex; align-items: center; gap: 10px; color: var(--tx); }
+.brand { margin-bottom: 32px; padding-inline: 8px; }
+.nowra-logo { width: 40px; height: 40px; flex: none; border-radius: 10px; }
+.brand-name { font-size: 22px; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+.brand-name small { display: block; margin-top: 6px; font-size: 10px; font-weight: 500; letter-spacing: .025em; }
+/* A desktop nav has no separate box: the existing Coach drag bounds treat a
+   positioned nav box as the mobile bottom bar. Its buttons use the aside flex. */
+#nav { display: contents; min-width: 0; }
+#nav button {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mu);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+}
+#nav button svg { width: 21px; height: 21px; flex: none; }
+#nav button.on { background: var(--aura-selected); color: var(--tx); font-weight: 600; }
+#nav button:hover { background: var(--soft); }
+#nav em { margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 10px; background: var(--now); color: var(--aura-on-volt); font-size: 12px; font-weight: 600; font-style: normal; text-align: center; }
+.mobile-brand { display: none; }
+#main { min-width: 0; margin-left: var(--sidebar-width); padding: calc(var(--top-control-height) + 24px) 24px 48px; }
+#main > .w { width: 100%; min-width: 0; max-width: 1120px; margin-inline: auto; }
+#main[data-page="Coach"] > .w, #main[data-page="Calendar"] > .w { max-width: 1360px; }
+.w > * { min-width: 0; }
+.w > * + * { margin-top: 24px; }
+.head, .clean-head, .lab-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.head p, .clean-head p, .lab-heading p { margin: 6px 0 0; color: var(--mu); }
+.head > div { min-width: 0; }
+.head > button { flex: none; }
+.head small { display: block; margin-bottom: 4px; }
+.between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.row, .compact-actions, .future-actions, .journey-actions, .win-actions, .glory-links, .nxnav, .nxgroup { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.g:not(.b) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cols, .clean-layout, .win-layout, .settings-grid, .academic-grid, .future-split, .f2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; }
+.cards, .future-career-grid, .career-grid, .lab-resources, .conn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.stack, .studio-stack, .settings-form, .academic-form, .growth-form { display: grid; gap: 16px; }
+.w2, .f2 > .w2 { grid-column: 1 / -1; }
+.return-bar { display: flex; gap: 8px; }
+.return-bar button { width: 44px; padding: 10px; background: transparent; }
+.w > .return-bar + * { margin-top: 8px; }
+.return-bar svg, .app-back svg { width: 20px; height: 20px; }
+#topProfile, #aura-bell { position: fixed; top: 12px; z-index: 40; width: 44px; height: 44px; padding: 10px; border-radius: 50%; }
+#topProfile { right: 24px; background: var(--sf); color: var(--tx); }
+#aura-bell { right: 80px; background: var(--bg); border-color: transparent; }
+#aura-bell em { position: absolute; top: 5px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--ac); border: 1px solid var(--bg); }
+button.ai-quick { position: fixed; right: 24px; bottom: 24px; z-index: 45; display: grid; place-items: center; width: 52px; height: 52px; padding: 12px; border: 1px solid #91bc42; border-radius: 50%; background: var(--now); color: var(--aura-on-volt); box-shadow: var(--aura-shadow); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transition: none; }
+button.ai-quick svg { width: 25px; height: 25px; }
+button.ai-quick.positioned { left: var(--coach-x); top: var(--coach-y); right: auto; bottom: auto; }
+button.ai-quick.dragging { cursor: grabbing; }
+body:has(#onboard:not([hidden])) :is(#topProfile, #aura-bell, .ai-quick) { visibility: hidden; }
+
+@media (max-width: 1023px) {
+  body > aside { inset: auto 0 0; width: 100%; height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px)); padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)); border-right: 0; border-top: 1px solid var(--bd); overflow: visible; }
+  body > aside > .brand { display: none; }
+  #nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; height: 100%; }
+  #nav button { flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 56px; padding: 6px 2px; text-align: center; font-size: 12px; }
+  #nav em { position: absolute; top: 2px; right: 8px; margin: 0; }
+  .mobile-brand { position: fixed; inset: 0 0 auto; z-index: 25; display: flex; height: var(--top-control-height); padding: 12px 20px; padding-right: 128px; border-bottom: 1px solid var(--bd); background: var(--sf); }
+  .mobile-brand .nowra-logo { width: 34px; height: 34px; }
+  .mobile-brand .brand-name { font-size: 18px; }
+  .mobile-brand .brand-name small { font-size: 9px; margin-top: 3px; }
+  #main { margin-left: 0; padding: calc(var(--top-control-height) + 24px) 20px calc(var(--bottom-nav-height) + 32px + env(safe-area-inset-bottom, 0px)); }
+  #topProfile { right: 16px; }
+  #aura-bell { right: 68px; background: var(--sf); }
+  button.ai-quick { right: 20px; bottom: calc(var(--bottom-nav-height) + 16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 767px) {
+  #main { padding-inline: 16px; padding-top: calc(var(--top-control-height) + 20px); }
+  .mobile-brand { padding-inline: 16px; padding-right: 128px; }
+  .cols, .clean-layout, .win-layout, .settings-grid, .academic-grid, .future-split, .f2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .w > * + * { margin-top: 20px; }
+  .head, .clean-head, .lab-heading { gap: 12px; }
+}
+@media (max-width: 359px) {
+  .mobile-brand .brand-name small { letter-spacing: 0; }
+  #nav { gap: 0; }
+  #nav button { font-size: 11px; }
+}
