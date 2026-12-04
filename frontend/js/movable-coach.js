@@ -1,6 +1,6 @@
 
 (()=>{const b=document.querySelector('button.ai-quick');if(!b)return;let drag=null, suppress=false, pos=null;const key='nowra.coach.position.v1';try{pos=JSON.parse(localStorage.getItem(key)||'null')}catch(e){};
-function bounds(){const w=document.documentElement.clientWidth,h=window.innerHeight;const nav=document.querySelector('#nav');const r=nav?.getBoundingClientRect();const top=document.querySelector('#topProfile')?.getBoundingClientRect().bottom||0;return {l:8,t:Math.max(8,top+8),r:Math.max(8,w-54),b:Math.max(top+8,Math.min(h-54,r&&r.top>0?r.top-54:h-54))}}
+function bounds(){const w=document.documentElement.clientWidth,h=window.innerHeight;const nav=document.querySelector('#nav');const r=nav?.getBoundingClientRect();const top=document.querySelector('#topProfile')?.getBoundingClientRect().bottom||0;const size=b.getBoundingClientRect(),width=size.width||148,height=size.height||48;return {l:8,t:Math.max(8,top+8),r:Math.max(8,w-width-8),b:Math.max(top+8,Math.min(h,r&&r.top>0?r.top:h)-height-8)}}
 function place(x,y){const q=bounds();x=Math.max(q.l,Math.min(q.r,x));y=Math.max(q.t,Math.min(q.b,y));b.style.setProperty('--coach-x',x+'px');b.style.setProperty('--coach-y',y+'px');b.classList.add('positioned');return {x,y}}
 function restore(){if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y))pos=place(pos.x,pos.y)}
 b.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;suppress=false;const r=b.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:r.left,t:r.top,moved:false};b.setPointerCapture(e.pointerId)});

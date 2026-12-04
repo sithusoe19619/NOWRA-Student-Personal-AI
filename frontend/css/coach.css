@@ -1,4 +1,7 @@
 /* Presentation only. Existing consent, history, messaging, and planning handlers stay intact. */
+.head button[data-coach-new] { background: var(--sf); color: var(--ac); border-color: var(--bd); }
+.head button[data-coach-new]:hover:not(:disabled) { background: var(--aura-selected); border-color: var(--ac); }
+.head button[data-coach-new] .ic { width: 18px; height: 18px; }
 .coach-consent { width: min(520px, calc(100vw - 32px)); }
 .coach-consent p, .coach-consent li { color: var(--mu); font-size: 14px; line-height: 1.6; }
 .coach-consent ul { margin: 0; padding-inline-start: 20px; }

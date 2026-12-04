@@ -352,7 +352,7 @@ function createNowraCoach(app) {
           `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.title)}</a> · ${escape(source.publisher)}</li>`).join('')}</ul>` : ''
     }</div>`).join('');
     return `<div class="head"><div><h1>AI Coach</h1><p>${escape(chat?.goal || state.goal)} · ${escape(state.budget)} min/day</p></div>
-      <button type="button" class="b" data-coach-new ${pending || creating ? 'disabled' : ''}>New chat</button></div>
+      <button type="button" class="b g" data-coach-new ${pending || creating ? 'disabled' : ''}><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button></div>
       <div class="coach-layout"><section class="card coach-history" aria-labelledby="coach-history-title"><h2 id="coach-history-title">Chat history</h2>
         ${saved.chats.map(entry => `<button type="button" class="b g" data-coach-open="${escape(entry.id)}" aria-current="${entry.id === chat?.id ? 'true' : 'false'}" ${pending || creating ? 'disabled' : ''}>${escape(title(entry))}</button>`).join('') || '<p>Saved chats will appear here.</p>'}
       </section><div class="coach-content">

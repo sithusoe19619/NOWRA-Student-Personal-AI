@@ -3374,7 +3374,7 @@ document.addEventListener('submit', event => {
   event.preventDefault();
   coachWorkspace.editAvailability(event.target);
 });
-const aiQuick=document.createElement('button');aiQuick.className='ai-quick';aiQuick.dataset.a='go:Coach';aiQuick.setAttribute('aria-label','Open NOWRA AI');aiQuick.innerHTML=I('chat').replace('<path ', '<path transform="translate(24 0) scale(-1 1)" ');aiQuick.title='NOWRA AI';document.body.append(aiQuick);
+const aiQuick=document.createElement('button');aiQuick.className='ai-quick';aiQuick.dataset.a='go:Coach';aiQuick.setAttribute('aria-label','Chat with NOWRA');aiQuick.textContent='Chat with NOWRA';aiQuick.title='Chat with NOWRA';document.body.append(aiQuick);
 
 
 // Clear, task-oriented navigation. Existing engines and storage remain intact.
