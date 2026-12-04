@@ -2,7 +2,7 @@
 .head button[data-coach-new] { background: var(--sf); color: var(--ac); border-color: var(--bd); }
 .head button[data-coach-new]:hover:not(:disabled) { background: var(--aura-selected); border-color: var(--ac); }
 .head button[data-coach-new] .ic { width: 18px; height: 18px; }
-.coach-consent { width: min(520px, calc(100vw - 32px)); }
+.coach-consent { width: min(calc(var(--app-width) - 32px), calc(100vw - 32px)); }
 .coach-consent p, .coach-consent li { color: var(--mu); font-size: 14px; line-height: 1.6; }
 .coach-consent ul { margin: 0; padding-inline-start: 20px; }
 .coach-consent .row { gap: 8px; margin-top: 8px; }
@@ -44,8 +44,6 @@
 .coach-days input { width: 20px; margin: 0; }
 .coach-preview { margin-top: 24px; }
 .coach-preview .tr { align-items: flex-start; }
-@media (min-width: 768px) and (max-width: 1023px) { .coach-layout { grid-template-columns: 192px minmax(0, 1fr); gap: 16px; } }
-@media (max-width: 767px) {
  .coach-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
  .coach-history { max-height: 160px; padding: 12px; }
  .coach-history h2 { margin-bottom: 4px; }
@@ -56,5 +54,3 @@
  .ai-compose { gap: 8px; }
  .ai-compose button { padding-inline: 12px; }
  .coach-empty { min-height: 240px; }
-}
-@media (max-height: 650px) and (min-width: 768px) { .coach-layout .ai-workspace { height: 480px; min-height: 0; } }

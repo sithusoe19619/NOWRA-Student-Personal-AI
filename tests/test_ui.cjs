@@ -13,7 +13,7 @@ const scripts = [...html.matchAll(/<script src="\/assets\/([^"]+)"/g)].map(match
 const styles = [...html.matchAll(/href="\/assets\/(css\/[^"]+)"/g)].map(match => ({
   name: match[1], code: readFileSync(resolve(root, 'frontend', match[1]), 'utf8'),
 }));
-const navigation = ['Today', 'Learn', 'Plan', 'Practice', 'More'];
+const navigation = ['Today', 'Learn', 'Chat with NOWRA', 'Plan', 'Practice'];
 const pages = ['Today', 'Roadmap', 'Certs', 'Calendar', 'Openings', 'Practice', 'Profile', 'Goals', 'More',
   'Planner', 'Academic', 'Settings', 'Glory', 'Arena', 'Journey', 'Training', 'Discover', 'Decision',
   'Application', 'Adaptive', 'Interview', 'Portfolio', 'Partners', 'Careers', 'Growth', 'Community',
@@ -41,7 +41,23 @@ function open(page = 'Today', options = {}) {
   w.MutationObserver = class extends NativeObserver {
     constructor(callback) { super(callback); observers.push(this); }
   };
-  w.matchMedia = () => ({matches: false, addEventListener() {}, addListener() {}});
+  let viewportWidth = options.width || 1280;
+  Object.defineProperty(w, 'innerWidth', {get: () => viewportWidth});
+  const mediaQueries = new Map();
+  w.matchMedia = query => {
+    if (!mediaQueries.has(query)) {
+      const media = new w.EventTarget();
+      Object.defineProperty(media, 'matches', {get: () => query === '(max-width: 1023px)' && viewportWidth < 1024});
+      media.addListener = callback => media.addEventListener('change', callback);
+      mediaQueries.set(query, media);
+    }
+    return mediaQueries.get(query);
+  };
+  if (options.visualViewport) {
+    const viewport = new w.EventTarget();
+    Object.assign(viewport, {height: w.innerHeight, offsetTop: 0, scale: 1});
+    Object.defineProperty(w, 'visualViewport', {value: viewport});
+  }
   w.scrollTo = () => {};
   w.HTMLElement.prototype.scrollIntoView = () => {};
   w.HTMLDialogElement.prototype.showModal = function() { this.setAttribute('open', ''); };
@@ -71,6 +87,12 @@ function open(page = 'Today', options = {}) {
   for (const script of scripts) new vm.Script(script.code, {filename: script.name}).runInContext(dom.getInternalVMContext());
   return {w, d, errors,
     intervals,
+    resize(width) {
+      const previous = new Map([...mediaQueries].map(([query, media]) => [query, media.matches]));
+      viewportWidth = width;
+      for (const [query, media] of mediaQueries) if (previous.get(query) !== media.matches) media.dispatchEvent(new w.Event('change'));
+      w.dispatchEvent(new w.Event('resize'));
+    },
     state: () => JSON.parse(w.localStorage.getItem('nowra-mobile-guest')),
     close() { observers.forEach(observer => observer.disconnect()); dom.window.close(); },
   };
@@ -234,7 +256,7 @@ test('Coach remains reachable and Enter submits the same message using the saved
   try {
     d.querySelector('.ai-quick').click();
     assert.equal(d.querySelector('#main').dataset.page, 'Coach');
-    assert.equal(d.querySelector('.ai-quick').hidden, true);
+    assert.equal(d.querySelector('.ai-quick').hidden, false);
     const input = d.querySelector('#chatform textarea'); input.value = 'What should I learn next?';
     input.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Enter', shiftKey: true, bubbles: true, cancelable: true}));
     assert.equal(sent.length, 0);
@@ -277,6 +299,183 @@ test('AI study activities still require schedule preview and approval before cal
     assert.ok(d.querySelector('[data-coach-save]'));
     d.querySelector('[data-coach-save]').click();
     assert.equal(app.state().events.length, count + 1);
+    assert.equal(app.errors.length, 0);
+  } finally { app.close(); }
+});
+
+test('phone, iPad, and desktop retain the same destinations and logo-only Coach button on every screen', () => {
+  const destinations = ['Today', 'Journey', 'Coach', 'Calendar', 'Practice'];
+  for (const width of [390, 768, 1024, 1440]) for (const page of pages) {
+    const app = open(page, {width});
+    const {d} = app;
+    try {
+      assert.deepEqual([...d.querySelectorAll('#nav > button')].map(button => button.dataset.a),
+        destinations.map(destination => 'go:' + destination), page);
+      const coach = d.querySelector('.ai-quick');
+      assert.equal(coach.parentElement.id, 'nav');
+      assert.equal(coach.hidden, false);
+      assert.equal(d.querySelectorAll('.ai-quick').length, 1);
+      assert.equal(coach.getAttribute('aria-label'), 'Chat with NOWRA');
+      assert.equal(coach.querySelector('img').src, d.querySelector('.mobile-brand .nowra-logo').src);
+      assert.equal(coach.getAttribute('aria-current'), page === 'Coach' ? 'page' : null);
+      assert.equal(d.querySelector('#main .return-bar, #main .app-back'), null);
+      assert.equal(app.errors.length, 0, page);
+    } finally { app.close(); }
+  }
+});
+
+test('Extra tools menu preserves unfinished input and supports focus and dismissal without a search field', async () => {
+  const app = open('Profile', {width: 390});
+  const {w, d} = app;
+  try {
+    const input = d.querySelector('#pform [name="first"]'); input.value = 'Unsubmitted edit';
+    const menu = d.querySelector('#mobile-more-toggle'), drawer = d.querySelector('#mobile-more-drawer');
+    drawer.getBoundingClientRect = () => ({left: 0, top: 0, right: 336, bottom: 844});
+    menu.focus(); menu.click();
+    assert.equal(drawer.open, true);
+    assert.equal(menu.getAttribute('aria-expanded'), 'true');
+    assert.equal(w.location.hash, '#Profile');
+    assert.equal(d.querySelector('#pform [name="first"]'), input);
+    assert.equal(input.value, 'Unsubmitted edit');
+    assert.equal(app.state().firstName, 'Alex');
+    assert.equal(d.body.classList.contains('nowra-menu-open'), true);
+    assert.equal(d.activeElement, drawer.querySelector('[data-menu-close]'));
+    const links = [...drawer.querySelectorAll('[data-a]')];
+    assert.deepEqual(links.map(button => button.dataset.a), ['go:Academic', 'go:Discover', 'go:Portfolio', 'go:Interview', 'go:Focus']);
+    assert.equal(drawer.querySelector('input[type="search"]'), null);
+    const last = links.at(-1); last.focus();
+    last.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Tab', bubbles: true, cancelable: true}));
+    assert.equal(d.activeElement, drawer.querySelector('[data-menu-close]'));
+    d.activeElement.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Tab', shiftKey: true, bubbles: true, cancelable: true}));
+    assert.equal(d.activeElement, last);
+    last.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true}));
+    assert.equal(drawer.open, false);
+    assert.equal(d.activeElement, menu);
+    assert.equal(d.body.classList.contains('nowra-menu-open'), false);
+    assert.equal(menu.getAttribute('aria-expanded'), 'false');
+    assert.equal(input.value, 'Unsubmitted edit');
+    menu.click(); drawer.querySelector('[data-menu-close]').click();
+    assert.equal(drawer.open, false);
+    menu.click(); drawer.dispatchEvent(new w.Event('cancel', {cancelable: true}));
+    assert.equal(drawer.open, false);
+    menu.click(); drawer.dispatchEvent(new w.MouseEvent('click', {clientX: 50, clientY: 100, bubbles: true}));
+    assert.equal(drawer.open, true, 'clicking empty space inside the drawer keeps it open');
+    drawer.dispatchEvent(new w.MouseEvent('click', {clientX: 390, clientY: 100, bubbles: true}));
+    assert.equal(drawer.open, false);
+    menu.click(); drawer.querySelector('[data-a="go:Focus"]').click();
+    await tick();
+    assert.equal(drawer.open, false);
+    assert.equal(w.location.hash, '#Focus');
+    assert.equal(d.activeElement, d.querySelector('#main h1'));
+    assert.equal(app.errors.length, 0);
+  } finally { app.close(); }
+});
+
+test('resizing preserves the shared layout, open menu, unfinished messages, and saved chat', async () => {
+  const app = open('Coach', {width: 390});
+  const {w, d} = app;
+  try {
+    const input = d.querySelector('#chatform textarea'); input.value = 'Keep this unfinished message';
+    const chatBefore = w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1');
+    const coach = d.querySelector('.ai-quick');
+    for(const width of [768,1024,1440,390]){
+      app.resize(width);
+      assert.equal(d.querySelector('#chatform textarea'), input);
+      assert.equal(input.value, 'Keep this unfinished message');
+      assert.equal(coach.parentElement.id, 'nav');
+      assert.equal(coach.hidden, false);
+      assert.deepEqual([...d.querySelectorAll('#nav button > span')].map(element => element.textContent), navigation);
+      assert.equal(w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1'), chatBefore);
+    }
+    coach.click();
+    assert.equal(d.querySelector('#chatform textarea'), input);
+    assert.equal(input.value, 'Keep this unfinished message');
+    assert.equal(d.querySelector('#chat').textContent.includes('DNS resolves'), true);
+    d.querySelector('#mobile-more-toggle').click();
+    assert.equal(d.querySelector('#mobile-more-drawer').open, true);
+    app.resize(1440); await tick();
+    assert.equal(d.querySelector('#mobile-more-drawer').open, true);
+    assert.equal(d.body.classList.contains('nowra-menu-open'), true);
+    d.querySelector('[data-menu-close]').click();
+    assert.equal(d.body.classList.contains('nowra-menu-open'), false);
+    app.resize(390); app.resize(1024); app.resize(390);
+    assert.equal(d.querySelectorAll('#nav > button').length, 5);
+    assert.equal(d.querySelectorAll('.ai-quick').length, 1);
+    assert.equal(app.errors.length, 0);
+  } finally { app.close(); }
+});
+
+test('mobile keyboard viewport changes reserve space without resubmitting or replacing the composer', () => {
+  const app = open('Coach', {width: 390, visualViewport: true});
+  const {w, d} = app;
+  try {
+    const input = d.querySelector('#chatform textarea'); input.value = 'Unfinished message'; input.focus();
+    let scrolled = false;
+    input.getBoundingClientRect = () => ({bottom: 600});
+    input.scrollIntoView = () => { scrolled = true; };
+    w.visualViewport.height = w.innerHeight - 300;
+    w.visualViewport.dispatchEvent(new w.Event('resize'));
+    assert.equal(d.documentElement.style.getPropertyValue('--mobile-keyboard-offset'), '300px');
+    assert.equal(scrolled, true);
+    assert.equal(d.querySelector('#chatform textarea'), input);
+    assert.equal(input.value, 'Unfinished message');
+    w.visualViewport.scale = 2;
+    w.visualViewport.dispatchEvent(new w.Event('resize'));
+    assert.equal(d.documentElement.style.getPropertyValue('--mobile-keyboard-offset'), '0px', 'pinch zoom is not treated as a keyboard');
+    w.visualViewport.scale = 1; w.visualViewport.height = w.innerHeight;
+    w.visualViewport.dispatchEvent(new w.Event('resize'));
+    assert.equal(d.documentElement.style.getPropertyValue('--mobile-keyboard-offset'), '0px');
+    assert.equal(app.errors.length, 0);
+  } finally { app.close(); }
+});
+
+test('Projects and Interview move from Practice tabs to categorized Extra tools without losing their routes', async () => {
+  const app = open('Practice', {width: 390});
+  const {w, d} = app;
+  try {
+    assert.deepEqual([...d.querySelectorAll('.ux-tabs [data-a]')].map(button => button.dataset.a), ['go:Practice', 'go:Arena']);
+    for (const destination of ['Portfolio', 'Interview']) {
+      d.querySelector('#mobile-more-toggle').click();
+      const drawer = d.querySelector('#mobile-more-drawer');
+      assert.equal(drawer.querySelector('h2').textContent, 'Extra tools');
+      assert.deepEqual([...drawer.querySelectorAll('.a32-list > h2')].map(heading => heading.textContent),
+        ['Career & education', 'Career preparation', 'Study support']);
+      drawer.querySelector('[data-a="go:' + destination + '"]').click();
+      await tick();
+      assert.equal(w.location.hash, '#' + destination);
+      assert.equal(d.querySelector('#main .ux-tabs'), null);
+      assert.equal(d.querySelector('#mobile-more-toggle').classList.contains('on'), true);
+    }
+    app.resize(1280);
+    d.querySelector('#mobile-more-toggle').click();
+    assert.equal(d.querySelector('#mobile-more-drawer').open, true);
+    assert.ok(d.querySelector('#mobile-more-drawer [data-a="go:Portfolio"]'));
+    assert.ok(d.querySelector('#mobile-more-drawer [data-a="go:Interview"]'));
+    assert.equal(app.errors.length, 0);
+  } finally { app.close(); }
+});
+
+test('notifications remain available inside Profile and unread indicators clear when the inbox is read', () => {
+  const app = open('Today', {width: 390});
+  const {d} = app;
+  try {
+    assert.equal(d.querySelector('#aura-bell'), null);
+    const unread = app.state().alerts.filter(alert => !alert.read).length;
+    assert.ok(unread > 0, 'the fixture has a due reminder');
+    assert.ok(d.querySelector('#topProfile .profile-alert-dot'));
+    d.querySelector('#topProfile').click();
+    const inbox = d.querySelector('#main [data-a="go:AuraNotifications"]');
+    assert.equal(d.querySelector('#main > .w > .head').nextElementSibling, inbox.closest('.profile-notifications'));
+    assert.equal(d.querySelectorAll('#main [data-a="go:AuraNotifications"]').length, 1);
+    assert.match(inbox.textContent, new RegExp(unread + ' unread notification'));
+    inbox.click();
+    assert.equal(d.querySelector('#main').dataset.page, 'AuraNotifications');
+    d.querySelector('#aura-read').click();
+    assert.equal(app.state().alerts.filter(alert => !alert.read).length, 0);
+    assert.equal(d.querySelector('#topProfile .profile-alert-dot'), null);
+    d.querySelector('#topProfile').click();
+    assert.match(d.querySelector('#main [data-a="go:AuraNotifications"]').textContent, /No unread notifications/);
+    assert.equal(d.querySelector('#aura-bell'), null);
     assert.equal(app.errors.length, 0);
   } finally { app.close(); }
 });
