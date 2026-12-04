@@ -80,11 +80,11 @@ body > aside > .brand { display: none; }
 .stack, .studio-stack, .settings-form, .academic-form, .growth-form { display: grid; gap: 16px; }
 .w2, .f2 > .w2 { grid-column: 1 / -1; }
 /* The explicit grid row keeps the larger circle centered without growing the bar. */
-#nav button.ai-quick { position: relative; inset: auto; align-self: center; justify-self: center; flex-direction: row; gap: 0; width: 88px; min-width: 88px; max-width: none; height: 88px; min-height: 88px; padding: 16px; border: 3px solid var(--sf); border-radius: 50%; background: #344bc4; color: #fff; box-shadow: 0 4px 12px rgb(18 28 45 / .18); touch-action: manipulation; }
+#nav button.ai-quick { position: relative; inset: auto; align-self: center; justify-self: center; flex-direction: row; gap: 0; width: 88px; min-width: 88px; max-width: none; height: 88px; min-height: 88px; padding: 12px; border: 3px solid var(--sf); border-radius: 50%; background: #344bc4; color: #fff; box-shadow: 0 4px 12px rgb(18 28 45 / .18); touch-action: manipulation; }
 #nav button.ai-quick:hover:not(:disabled) { background: #293ca6; }
 #nav button.ai-quick.on { outline: 2px solid var(--ac); outline-offset: 2px; }
 #nav button.ai-quick:focus-visible { outline: 3px solid var(--aura-focus); outline-offset: 3px; }
-#nav .ai-quick-logo { display: block; width: 40px; height: 40px; border-radius: 10px; }
+#nav .ai-quick-logo { display: block; flex: none; width: 52px; height: 52px; border-radius: 13px; }
 #nav .ai-quick-label { display: none; }
 body:has(#onboard:not([hidden])) :is(#topProfile, .ai-quick, #mobile-more-toggle) { visibility: hidden; }
 html { scroll-padding-top: calc(var(--top-control-height) + env(safe-area-inset-top, 0px) + 16px); scroll-padding-bottom: calc(var(--bottom-nav-height) + var(--bottom-safe-area) + 40px + var(--mobile-keyboard-offset, 0px)); }
