@@ -227,3 +227,108 @@ button.plan-day { display: flex; flex-direction: column; align-items: flex-start
  .profile-avatar { width: 52px; height: 52px; font-size: 20px; }
  .nxgrid { grid-template-columns: minmax(0, 1fr); }
  .glory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.calendar-day-dialog {
+  max-height: min(85dvh, 720px);
+  overflow-y: auto;
+}
+
+.calendar-day-dialog .agenda-item,
+.resume-form fieldset {
+  margin-block: 12px;
+}
+
+.calendar-day-dialog form,
+.resume-form,
+.resume-form fieldset {
+  display: grid;
+  gap: 12px;
+}
+
+.resume-form fieldset {
+  min-width: 0;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+}
+
+.resume-form label,
+.calendar-day-dialog label {
+  display: grid;
+  gap: 4px;
+}
+
+#resume-output > .row { margin-block: 16px; }
+#resume-preview { overflow-wrap: anywhere; }
+#resume-preview p { white-space: pre-wrap; }
+
+@media print {
+  body:has(#resume-output:not([hidden])) {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    background: white;
+  }
+  body:has(#resume-output:not([hidden])) > :not(#main),
+  body:has(#resume-output:not([hidden])) #main > :not(.w),
+  body:has(#resume-output:not([hidden])) #main > .w > :not(#resume-output),
+  #resume-output > :not(#resume-preview) { display: none !important; }
+
+  body:has(#resume-output:not([hidden])) #main,
+  body:has(#resume-output:not([hidden])) #main > .w,
+  #resume-preview {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+    color: black;
+    border: 0;
+    box-shadow: none;
+    outline: none;
+  }
+  #resume-preview :is(h2, h3, h4, p, li) { color: black; }
+  #resume-preview :is(h2, h3, h4) { break-after: avoid; }
+}
+
+#resume-preview {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 8.5in;
+  margin-inline: auto;
+  padding: clamp(18px, 4vw, 48px);
+  background: #fff;
+  color: #202020;
+  font: 14px/1.35 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+  border: 1px solid #ddd;
+}
+#resume-preview header { text-align: center; margin-bottom: 18px; }
+#resume-preview h2 { margin: 0 0 2px; font: bold 28px/1.15 Arial, sans-serif; text-transform: uppercase; color: #111; }
+#resume-preview p { margin: 0 0 3px; color: inherit; font: inherit; white-space: pre-wrap; }
+#resume-preview h3 { margin: 14px 0 4px; padding-bottom: 2px; border-bottom: 1px solid #bbb; text-transform: uppercase; font: bold 14px/1.3 Arial, sans-serif; color: #111; }
+#resume-preview h4 { margin: 0; font: bold 14px/1.35 Arial, sans-serif; color: #111; }
+#resume-preview .resume-entry-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+#resume-preview .resume-entry-heading span { flex-shrink: 0; font-style: italic; }
+#resume-preview .resume-organization { font-style: italic; }
+#resume-preview ul { margin: 2px 0 6px; padding-left: 22px; }
+#resume-preview li { margin: 0; color: inherit; font: inherit; }
+#resume-preview .resume-entry + .resume-entry { margin-top: 5px; }
+#resume-preview:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+@media (max-width: 480px) {
+  #resume-preview .resume-entry-heading { flex-wrap: wrap; gap: 0 8px; }
+}
+@media print {
+  @page { size: letter; margin: .5in; }
+  body:has(#resume-output:not([hidden])) #resume-preview {
+    border: 0;
+    padding: 0;
+    font-size: 11pt;
+    overflow: visible;
+  }
+  #resume-preview header { margin-bottom: 12pt; }
+  #resume-preview h2 { font-size: 22pt; }
+  #resume-preview :is(h3, h4) { font-size: 11pt; }
+  #resume-preview .resume-entry-heading { flex-wrap: nowrap; }
+  #resume-preview li { break-inside: avoid; }
+}

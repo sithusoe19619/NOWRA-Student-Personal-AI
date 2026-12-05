@@ -118,7 +118,7 @@
 
   function updateChrome() {
     aiQuick.hidden = false;
-    menu.classList.toggle('on', ['More', 'Academic', 'Discover', 'Focus', 'Portfolio', 'Interview'].includes(page));
+    menu.classList.toggle('on', ['More', 'Academic', 'Discover', 'Focus', 'Portfolio', 'Resume'].includes(page));
     if (page === 'Coach') aiQuick.setAttribute('aria-current', 'page');
     else aiQuick.removeAttribute('aria-current');
   }

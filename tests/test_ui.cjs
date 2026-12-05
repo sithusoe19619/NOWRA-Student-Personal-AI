@@ -16,7 +16,7 @@ const styles = [...html.matchAll(/href="\/assets\/(css\/[^"]+)"/g)].map(match =>
 const navigation = ['Today', 'Learn', 'Chat with NOWRA', 'Plan', 'Practice'];
 const pages = ['Today', 'Roadmap', 'Certs', 'Calendar', 'Openings', 'Practice', 'Profile', 'Goals', 'More',
   'Planner', 'Academic', 'Settings', 'Glory', 'Arena', 'Journey', 'Training', 'Discover', 'Decision',
-  'Application', 'Adaptive', 'Interview', 'Portfolio', 'Partners', 'Careers', 'Growth', 'Community',
+  'Application', 'Adaptive', 'Resume', 'Portfolio', 'Partners', 'Careers', 'Growth', 'Community',
   'Focus', 'AcademicOriginal', 'DiscoverOriginal', 'Mentor', 'MentorExam', 'Knowledge', 'SkillQuiz',
   'LearningDetails', 'Coach', 'PlanManager', 'AuraPreferences', 'AuraNotifications', 'StudyLibrary',
   'CareerPathways', 'AllRoadmaps', 'AutoPlan'];
@@ -341,7 +341,7 @@ test('Extra tools menu preserves unfinished input and supports focus and dismiss
     assert.equal(d.body.classList.contains('nowra-menu-open'), true);
     assert.equal(d.activeElement, drawer.querySelector('[data-menu-close]'));
     const links = [...drawer.querySelectorAll('[data-a]')];
-    assert.deepEqual(links.map(button => button.dataset.a), ['go:Academic', 'go:Discover', 'go:Portfolio', 'go:Interview', 'go:Focus']);
+    assert.deepEqual(links.map(button => button.dataset.a), ['go:Academic', 'go:Discover', 'go:Resume', 'go:Portfolio', 'go:Focus']);
     assert.equal(drawer.querySelector('input[type="search"]'), null);
     const last = links.at(-1); last.focus();
     last.dispatchEvent(new w.KeyboardEvent('keydown', {key: 'Tab', bubbles: true, cancelable: true}));
@@ -429,12 +429,12 @@ test('mobile keyboard viewport changes reserve space without resubmitting or rep
   } finally { app.close(); }
 });
 
-test('Projects and Interview move from Practice tabs to categorized Extra tools without losing their routes', async () => {
+test('Projects and Resume Generator are reachable from Extra tools', async () => {
   const app = open('Practice', {width: 390});
   const {w, d} = app;
   try {
     assert.deepEqual([...d.querySelectorAll('.ux-tabs [data-a]')].map(button => button.dataset.a), ['go:Practice', 'go:Arena']);
-    for (const destination of ['Portfolio', 'Interview']) {
+    for (const destination of ['Portfolio', 'Resume']) {
       d.querySelector('#mobile-more-toggle').click();
       const drawer = d.querySelector('#mobile-more-drawer');
       assert.equal(drawer.querySelector('h2').textContent, 'Extra tools');
@@ -450,7 +450,7 @@ test('Projects and Interview move from Practice tabs to categorized Extra tools 
     d.querySelector('#mobile-more-toggle').click();
     assert.equal(d.querySelector('#mobile-more-drawer').open, true);
     assert.ok(d.querySelector('#mobile-more-drawer [data-a="go:Portfolio"]'));
-    assert.ok(d.querySelector('#mobile-more-drawer [data-a="go:Interview"]'));
+    assert.equal(d.querySelector('#mobile-more-drawer [data-a="go:Interview"]'), null);
     assert.equal(app.errors.length, 0);
   } finally { app.close(); }
 });
@@ -477,5 +477,126 @@ test('notifications remain available inside Profile and unread indicators clear 
     assert.match(d.querySelector('#main [data-a="go:AuraNotifications"]').textContent, /No unread notifications/);
     assert.equal(d.querySelector('#aura-bell'), null);
     assert.equal(app.errors.length, 0);
+  } finally { app.close(); }
+});
+
+test('calendar opens a selected day and saves, edits, and deletes one plan', () => {
+  const app = open('Calendar');
+  try {
+    const {d, w} = app;
+    const date = '2026-12-05';
+    const cell = () => d.querySelector(`[data-a="day:${date}"]`);
+    cell().click();
+    const dialog = d.querySelector('.calendar-day-dialog[open]');
+    assert.match(dialog.textContent, /No plans scheduled/);
+    dialog.querySelector('[data-add-day]').click();
+    let form = dialog.querySelector('form');
+    assert.equal(form.elements.date.value, date);
+    form.elements.title.value = 'Study routing';
+    form.requestSubmit();
+    const original = app.state().events.find(item => item.date === date);
+    assert.equal(original.source, 'planner');
+    dialog.querySelector('[data-edit-day]').click();
+    form = dialog.querySelector('form');
+    form.elements.title.value = 'Study switching';
+    form.requestSubmit();
+    assert.equal(app.state().events.find(item => item.id === original.id).sequenceId, original.sequenceId);
+    assert.match(dialog.textContent, /Study switching/);
+    dialog.querySelector('[data-delete-day]').click();
+    assert.equal(app.state().events.length, 2);
+    w.confirm = () => true;
+    dialog.querySelector('[data-delete-day]').click();
+    assert.equal(app.state().events.length, 1);
+    dialog.querySelector('[data-close-day]').click();
+    assert.equal(d.activeElement, cell());
+    assert.deepEqual(app.errors, []);
+  } finally { app.close(); }
+});
+
+test('Resume Generator saves multiple jobs and includes only earned certifications', () => {
+  const app = open('Resume');
+  try {
+    const {d} = app;
+    let form = d.querySelector('#resume-form');
+    assert.equal(form.elements.firstName.value, 'Alex');
+    form.querySelector('[name="role"]').value = 'Support technician';
+    form.querySelector('[data-resume-add]').click();
+    form = d.querySelector('#resume-form');
+    form.querySelectorAll('[name="role"]')[1].value = 'Network intern';
+    app.w.eval(`s.certs = { 'Linux+': 'done', 'Network+': 'done' };
+      conn().cert['Network+'] = {status: 'preparing'};
+      conn().cert['Security+'] = {status: 'passed'};`);
+    form.querySelector('[type="submit"]').click();
+    assert.equal(d.querySelector('#resume-output').hidden, false);
+    assert.equal(form.isConnected, true);
+    const preview = d.querySelector('#resume-preview');
+    assert.match(preview.textContent, /Alex Chen/);
+    assert.match(preview.textContent, /Support technician/);
+    assert.match(preview.textContent, /Network intern/);
+    assert.deepEqual([...preview.querySelectorAll('section:last-child h4')].map(li => li.textContent), ['Linux+', 'Security+']);
+    assert.equal(app.state().resume.experience.length, 2);
+    assert.deepEqual(app.errors, []);
+  } finally { app.close(); }
+});
+
+test('old Interview bookmarks fall back to Today while Calendar still shows interview appointments', () => {
+  const app = open('Interview');
+  try {
+    assert.equal(app.w.location.hash, '#Today');
+    app.w.eval(`s.events.push({id: 'appointment', title: 'Campus job interview',
+      date: '2026-12-04', time: '19:00', minutes: 30, type: 'Interview'});
+      page = 'Calendar'; render();`);
+    app.d.querySelector('[data-a="day:2026-12-04"]').click();
+    assert.match(app.d.querySelector('.calendar-day-dialog').textContent, /Campus job interview/);
+    assert.equal(app.state().events.find(item => item.id === 'appointment').type, 'Interview');
+    assert.deepEqual(app.errors, []);
+  } finally { app.close(); }
+});
+
+test('resume preview preserves legacy drafts and formats structured CV fields after an actual button click', () => {
+  const app = open('Resume');
+  try {
+    const {w, d} = app;
+    w.eval(String.raw`s.resume = {firstName: 'Amanda', lastName: 'Williams',
+      education: 'Existing education notes', experience: [{role: 'Intern',
+      employer: 'Example Co', dates: 'Jan 2025 – Feb 2025', details: 'Built features\nTested changes'}]};
+      render();`);
+    let form = d.querySelector('#resume-form');
+    assert.equal(form.elements.education.value, 'Existing education notes');
+    form.elements.email.value = 'amanda@example.com';
+    form.elements.phone.value = '555-0100';
+    form.elements.summary.value = 'Junior technology professional.';
+    form.elements.skills.value = 'Python\nSQL';
+    const school = form.querySelector('[data-resume-school]');
+    school.querySelector('[name="degree"]').value = 'BS Computer Science';
+    school.querySelector('[name="school"]').value = 'Example University';
+    school.querySelector('[name="start"]').value = '2022-08';
+    school.querySelector('[name="end"]').value = '2026-08';
+    form.querySelector('[type="submit"]').click();
+    assert.equal(d.querySelector('#resume-output').hidden, false);
+    assert.equal(form.isConnected, true);
+    const preview = d.querySelector('#resume-preview');
+    assert.deepEqual([...preview.querySelectorAll('h3')].map(heading => heading.textContent),
+      ['Professional Summary', 'Work Experience', 'Education', 'Professional Skills']);
+    assert.match(preview.textContent, /Jan 2025 – Feb 2025/);
+    assert.match(preview.textContent, /Aug 2022 – Aug 2026/);
+    assert.deepEqual([...preview.querySelectorAll('li')].map(item => item.textContent),
+      ['Built features', 'Tested changes', 'Python', 'SQL']);
+    w.eval('render()');
+    form = d.querySelector('#resume-form');
+    assert.equal(form.elements.email.value, 'amanda@example.com');
+    assert.equal(form.querySelector('[name="degree"]').value, 'BS Computer Science');
+    form.elements.firstName.value = ' ';
+    form.querySelector('[type="submit"]').click();
+    assert.match(form.querySelector('[role="alert"]').textContent, /Enter both/);
+    assert.equal(d.querySelector('#resume-output').hidden, true);
+    form.elements.firstName.value = 'Amanda';
+    form.querySelector('[type="submit"]').click();
+    assert.equal(d.querySelector('#resume-output').hidden, false);
+    let printed = false;
+    w.print = () => { printed = true; };
+    d.querySelector('[data-resume-print]').click();
+    assert.equal(printed, true);
+    assert.deepEqual(app.errors, []);
   } finally { app.close(); }
 });
