@@ -528,7 +528,7 @@ function createNowraCoach(app) {
         ${saved.chats.map(entry => `<div class="coach-history-row"><button type="button" class="b g" data-coach-open="${escape(entry.id)}" aria-current="${entry.id === chat?.id ? 'true' : 'false'}" ${pending || creating ? 'disabled' : ''}>${escape(title(entry))}</button><button type="button" class="coach-history-delete" data-coach-delete="${escape(entry.id)}" aria-label="Delete chat: ${escape(title(entry))}" title="Delete chat" ${pending || creating || planBuilder?.get(entry.id)?.status==='generating' ? 'disabled' : ''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg></button></div>`).join('') || '<p>Saved chats will appear here.</p>'}
       </section><div class="coach-content">
       ${attachment?`<div class="card">Discussing: ${escape(attachment.title||attachment.kind)} <button type="button" data-coach-detach aria-label="Remove attached context">Remove</button></div>`:''}
-      ${!chat ? `<section class="card coach-empty"><h2>Start a conversation</h2><p>Choose New chat to ask a question, explore a career, or plan your study time.</p>${status ? `<p role="status">${escape(status)}</p>` : ''}<form id="chatform" class="ai-compose"><textarea name="m" required aria-label="Message NOWRA" placeholder="Message NOWRA">${escape(draftText)}</textarea><button class="b">Send</button></form></section>` : `
+      ${!chat ? `<section class="card coach-empty"><h2>Start a conversation</h2><p>Choose New chat to ask a question, explore a career, or plan your study time.</p>${status ? `<p role="status">${escape(status)}</p>` : ''}<form id="chatform" class="ai-compose"><textarea name="m" rows="1" required aria-label="Message NOWRA" placeholder="Message NOWRA">${escape(draftText)}</textarea><button class="b">Send</button></form></section>` : `
       <section class="card ai-workspace">
         <p><small>${chat.consent === null ? 'Earlier chat · Read only' : chat.consent ? 'Cloud replies allowed for this chat' : 'This chat stays on this device'}</small></p>
         <div class="chat" id="chat" aria-live="polite">
@@ -542,7 +542,7 @@ function createNowraCoach(app) {
         ${proposal?.status==='pending'?`<section class="card"><h2>Review proposed changes</h2>${proposal.changes.map(c=>`<p><strong>${escape(c.entity||'Goal')}</strong><br>${escape(changeText(c.before))} → ${escape(changeText(c.after))}</p>`).join('')}<button type="button" data-coach-apply>Apply changes</button><button type="button" data-coach-cancel>Cancel</button></section>`:''}
 
         ${chat.consent === null ? '' : `<form id="chatform" class="ai-compose">
-          <textarea name="m" required maxlength="2000" rows="2" placeholder="Message NOWRA" aria-label="Message NOWRA">${escape(draftText)}</textarea>
+          <textarea name="m" required maxlength="2000" rows="1" placeholder="Message NOWRA" aria-label="Message NOWRA">${escape(draftText)}</textarea>
           ${pending?'<button type="button" class="b" data-coach-stop>Stop</button>':'<button type="submit" class="b">Send</button>'}
         </form>`}
       </section>${chat.consent === null ? '' : draftCareer() + draftStudy()}`}</div></div>`;

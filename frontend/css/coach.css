@@ -33,10 +33,13 @@
 .coach-message { margin: 0; color: inherit; font-size: var(--reading-size); font-weight: 400; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .coach-sources { margin: 12px 0 0; padding-inline-start: 18px; color: var(--mu); font-size: 13px; line-height: 1.6; }
 .coach-sources a { font-weight: 500; text-decoration: underline; }
-.ai-compose { display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
-.coach-layout .ai-compose { flex: none; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--bd); }
-.ai-compose textarea { flex: 1; width: 0; min-width: 0; min-height: 64px; max-height: 192px; padding: 12px 14px; background: var(--bg); }
-.ai-compose button { flex: none; min-height: 44px; }
+.ai-compose { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; min-width: 0; padding: 8px; border: 1px solid var(--bd); border-radius: 16px; background: var(--sf); }
+.coach-layout .ai-compose { flex: none; margin-top: auto; }
+.ai-compose:focus-within { border-color: var(--ac); box-shadow: 0 0 0 2px var(--aura-selected); }
+.ai-compose textarea { width: 100%; min-width: 0; height: auto; min-height: 48px; max-height: 160px; field-sizing: content; padding: 12px; border: 0; border-radius: 8px; background: transparent; line-height: 1.5; resize: none; overflow-y: auto; }
+.ai-compose textarea:focus-visible { outline: none; }
+.ai-compose button { min-width: 76px; height: 48px; min-height: 48px; padding: 0 16px; border-radius: 10px; white-space: nowrap; }
+.coach-layout .ai-compose button { align-self: end; }
 .ai-status { color: var(--mu); font-size: 14px; line-height: 1.5; }
 .coach-layout [data-coach-stop], .coach-layout [data-coach-retry] { align-self: flex-start; }
 .coach-empty { display: grid; align-content: center; min-height: 320px; }
@@ -58,6 +61,4 @@
  .coach-layout .chat { flex: 1 1 auto; max-height: 55dvh; min-height: 160px; }
  .chat > .m { max-width: 100%; padding: 12px; }
  .chat > .m.u { max-width: 85%; }
- .ai-compose { gap: 8px; }
- .ai-compose button { padding-inline: 12px; }
  .coach-empty { min-height: 240px; }

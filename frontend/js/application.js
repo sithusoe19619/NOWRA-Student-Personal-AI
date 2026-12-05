@@ -3803,14 +3803,14 @@ function openCalendarDay(date) {
 
   function showDay() {
     const items = s.events.filter(item => item.date === date).sort(bySchedule);
-    dialog.innerHTML = `<h2 id="calendar-day-title">${calendarLabel(date)}</h2>
+    dialog.innerHTML = `<header class="calendar-day-header"><h2 id="calendar-day-title">${calendarLabel(date)}</h2><p>${items.length} ${items.length === 1 ? 'scheduled item' : 'scheduled items'}</p></header>
       <div role="alert"></div>
       ${items.map(item => `<article class="agenda-item">
         <h3>${esc(item.title)}</h3><p>${esc(item.time)} · ${esc(item.minutes || 60)} min${adaptiveFinished(item) ? ' · Completed' : ''}</p>
-        <div class="row"><button class="b g" data-edit-day="${esc(item.id)}" aria-label="Edit ${esc(item.title)}">Edit</button>
-        <button class="b g" data-delete-day="${esc(item.id)}" aria-label="Delete ${esc(item.title)}">Delete</button></div>
+        <div class="calendar-day-item-actions"><button type="button" class="b g" data-edit-day="${esc(item.id)}" aria-label="Edit ${esc(item.title)}">Edit</button>
+        <button type="button" class="b g danger" data-delete-day="${esc(item.id)}" aria-label="Delete ${esc(item.title)}">Delete</button></div>
       </article>`).join('') || '<p>No plans scheduled.</p>'}
-      <div class="row"><button class="b" data-add-day>Add plan</button><button class="b g" data-close-day>Close</button></div>`;
+      <footer class="calendar-day-actions"><button type="button" class="b g" data-close-day>Close</button><button type="button" class="b" data-add-day>Add plan</button></footer>`;
     if (dialog.open) dialog.querySelector('[data-add-day]').focus();
   }
 
@@ -3827,14 +3827,14 @@ function openCalendarDay(date) {
   }
 
   function editDay(item) {
-    dialog.innerHTML = `<h2 id="calendar-day-title">${item ? 'Edit calendar item' : 'Add plan'}</h2>
-      <form class="form-stack">
-        <label>Title<input name="title" required maxlength="180" value="${esc(item?.title || '')}"></label>
-        <label>Date<input name="date" type="date" required value="${esc(item?.date || date)}"></label>
+    dialog.innerHTML = `<header class="calendar-day-header"><h2 id="calendar-day-title">${item ? 'Edit calendar item' : 'Add plan'}</h2><p>Set the details for this calendar item.</p></header>
+      <form class="calendar-day-form">
+        <label class="calendar-day-wide">Title<input name="title" required maxlength="180" value="${esc(item?.title || '')}"></label>
+        <label class="calendar-day-wide">Date<input name="date" type="date" required value="${esc(item?.date || date)}"></label>
         <label>Time<input name="time" type="time" required value="${esc(item?.time || '18:00')}"></label>
         <label>Minutes<input name="minutes" type="number" required min="5" max="720" value="${Number(item?.minutes) || 60}"></label>
-        <p role="alert"></p><div class="row"><button class="b">Save</button>
-        <button type="button" class="b g" data-back-day>Cancel</button></div>
+        <p role="alert" class="calendar-day-wide"></p><div class="calendar-day-actions calendar-day-wide"><button type="button" class="b g" data-back-day>Cancel</button>
+        <button type="submit" class="b">${item ? 'Save changes' : 'Add plan'}</button></div>
       </form>`;
     const form = dialog.querySelector('form');
     form.elements.title.focus();

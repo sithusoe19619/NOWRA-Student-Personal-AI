@@ -231,9 +231,27 @@ button.plan-day { display: flex; flex-direction: column; align-items: flex-start
 .calendar-day-dialog {
   max-height: min(85dvh, 720px);
   overflow-y: auto;
+  padding: 20px;
+  border-radius: 18px;
 }
 
-.calendar-day-dialog .agenda-item,
+.calendar-day-header { margin-bottom: 20px; }
+.calendar-day-header h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.35; }
+.calendar-day-header p { margin: 0; font-size: 14px; color: var(--mu); }
+.calendar-day-dialog .agenda-item { margin-block: 12px; padding: 16px; border: 1px solid var(--bd); border-radius: 12px; background: var(--bg); }
+.calendar-day-dialog .agenda-item h3 { margin: 0; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.calendar-day-dialog .agenda-item p { margin: 4px 0 14px; font-size: 14px; color: var(--mu); }
+.calendar-day-item-actions, .calendar-day-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.calendar-day-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--bd); }
+.calendar-day-dialog :is(.calendar-day-actions, .calendar-day-item-actions) button { width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 10px 12px; border-radius: 10px; }
+.calendar-day-dialog .danger { color: #dc2626; border-color: rgb(220 38 38 / 30%); background: var(--sf); }
+.calendar-day-dialog .danger:hover:not(:disabled) { color: #dc2626; border-color: #dc2626; background: rgb(220 38 38 / 8%); }
+.calendar-day-dialog .calendar-day-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+.calendar-day-wide { grid-column: 1 / -1; }
+.calendar-day-dialog :is(input, label) { min-width: 0; }
+.calendar-day-dialog [role="alert"]:empty { display: none; }
+.calendar-day-form .calendar-day-actions { margin-top: 4px; }
+
 .resume-form fieldset {
   margin-block: 12px;
 }
