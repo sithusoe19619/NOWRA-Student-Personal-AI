@@ -2155,7 +2155,7 @@ const nextData=()=>s.nextGen||(s.nextGen={projects:[],skills:[],focus:25});
 const links=(items)=>`<div class="card"><div class="row" style="flex-wrap:wrap">${items.map(([n,p])=>`<button class="b g" data-a="go:${p}">${n}</button>`).join('')}</div></div>`;
 const oldGoals=V.Goals,oldPractice=V.Practice,oldAcademic=V.Academic,oldOpenings=V.Openings;
 V.Journey=oldGoals;
-V.Training=()=>links([['Focus mode','Focus'],['Interview practice','Interview'],['Quiz Arena','Arena']])+oldPractice();
+V.Training=()=>links([['Focus mode','Focus'],['Quiz Arena','Arena']])+oldPractice();
 V.Discover=()=>links([['Application assistant','Application']])+oldOpenings();
 V.Academic=()=>links([['Decision simulator','Decision']])+oldAcademic();
 PG.splice(0,PG.length,['Today','home'],['Academic','book'],['Discover','compass'],['Journey','route'],['Calendar','cal'],['Training','pen'],['Community','user'],['More','more']);
@@ -2163,10 +2163,9 @@ const panel=(title,desc,body)=>`<div class="head"><div><h1>${title}</h1><p>${des
 V.Decision=()=>panel('Decision simulator','Compare two options using your own estimates.',`<form id="nextDecision">${[1,2].map(i=>`<h3>Option ${i}</h3><input name="name${i}" required placeholder="Major, college or career"><label>Remaining months<input type="number" min="0" required name="months${i}"></label><label>Estimated total cost ($)<input type="number" min="0" required name="cost${i}"></label>`).join('')}<button class="b">Compare</button></form><div id="nextResult"></div>`);
 V.Application=()=>panel('Application assistant','Local template builder — review before submitting.',`<form id="nextApplication"><input required name="role" placeholder="Opportunity or role"><textarea required name="experience" placeholder="Your relevant experience and skills"></textarea><button class="b">Create draft</button></form><pre id="nextResult" style="white-space:pre-wrap"></pre>`);
 V.Adaptive=()=>panel('Adaptive planner','Move overdue unfinished study sessions to a chosen date.',`<form id="nextAdaptive"><input type="date" name="date" min="${ld(new Date())}" required value="${ld(new Date())}"><button class="b">Reschedule overdue sessions</button></form><p>Review the calendar after rescheduling. Sessions may overlap.</p>${links([['Calendar','Calendar']])}`);
-V.Interview=()=>panel('Interview practice','Practice using a structured response checklist.',`<h2>Describe a difficult technical problem you solved.</h2><form id="nextInterview"><textarea required name="answer" rows="6" placeholder="Situation, task, action, result"></textarea><button class="b">Review response</button></form><p id="nextResult"></p>`);
 V.Portfolio=()=>panel('Project portfolio','Save and manage your projects locally.',`<form id="nextProject"><input required name="title" placeholder="Project title"><textarea required name="detail" placeholder="Skills, outcomes and project link"></textarea><button class="b">Add project</button></form>${nextData().projects.map((x,i)=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.detail)}</p><button class="b g" data-project-delete="${i}">Delete</button></div>`).join('')}`);
 V.Partners=()=>panel('Study partner matching','Demo matching preferences; no real users are connected.',`<form id="nextPartner"><input required name="interest" placeholder="Major or skill"><select name="time"><option>Weekdays</option><option>Weekends</option></select><button class="b">Save matching preferences</button></form><p>${esc(nextData().partner||'No preferences saved')}</p>`);
-document.addEventListener('submit',e=>{let id=e.target.id;if(!id.startsWith('next'))return;e.preventDefault();let f=new FormData(e.target),r=document.getElementById('nextResult');if(id==='nextDecision'){r.textContent=`${f.get('name1')}: ${f.get('months1')} months, $${f.get('cost1')}. ${f.get('name2')}: ${f.get('months2')} months, $${f.get('cost2')}. Difference (option 2 minus option 1): ${Number(f.get('months2'))-Number(f.get('months1'))} months, $${Number(f.get('cost2'))-Number(f.get('cost1'))}. Verify estimates with official sources.`}if(id==='nextApplication')r.textContent=`Dear Selection Committee,\nI am interested in ${f.get('role')}. My relevant experience includes ${f.get('experience')}. I welcome the opportunity to discuss how my skills align with your requirements. Thank you for your consideration.`;if(id==='nextAdaptive'){let count=0;for(const x of s.events){if(x.source==='planner'&&!x.done&&!x.completed&&x.date<ld(new Date())){x.date=f.get('date');count++}}save();toast(count+' sessions rescheduled');render()}if(id==='nextInterview')r.textContent='Review your answer: Did you explain the situation, your responsibility, specific actions, and measurable results? '+String(f.get('answer')).trim().split(/\s+/).length+' words. This is a checklist, not AI scoring.';if(id==='nextProject'){nextData().projects.push({title:f.get('title'),detail:f.get('detail')});save();render()}if(id==='nextPartner'){nextData().partner=f.get('interest')+' · '+f.get('time');save();render()}});
+document.addEventListener('submit',e=>{let id=e.target.id;if(!id.startsWith('next'))return;e.preventDefault();let f=new FormData(e.target),r=document.getElementById('nextResult');if(id==='nextDecision'){r.textContent=`${f.get('name1')}: ${f.get('months1')} months, $${f.get('cost1')}. ${f.get('name2')}: ${f.get('months2')} months, $${f.get('cost2')}. Difference (option 2 minus option 1): ${Number(f.get('months2'))-Number(f.get('months1'))} months, $${Number(f.get('cost2'))-Number(f.get('cost1'))}. Verify estimates with official sources.`}if(id==='nextApplication')r.textContent=`Dear Selection Committee,\nI am interested in ${f.get('role')}. My relevant experience includes ${f.get('experience')}. I welcome the opportunity to discuss how my skills align with your requirements. Thank you for your consideration.`;if(id==='nextAdaptive'){let count=0;for(const x of s.events){if(x.source==='planner'&&!x.done&&!x.completed&&x.date<ld(new Date())){x.date=f.get('date');count++}}save();toast(count+' sessions rescheduled');render()}if(id==='nextProject'){nextData().projects.push({title:f.get('title'),detail:f.get('detail')});save();render()}if(id==='nextPartner'){nextData().partner=f.get('interest')+' · '+f.get('time');save();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-project-delete]');if(b){nextData().projects.splice(Number(b.dataset.projectDelete),1);save();render()}});
 
 const mix=(h,p)=>{const n=parseInt(h.slice(1),16),t=p<0?0:255,q=Math.abs(p);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(t-v)*q).toString(16).padStart(2,'0')).join('')};
@@ -3291,7 +3290,7 @@ V.More=()=>`<div class="head"><div><small>NOWRA 1.1</small><h1>More</h1><p>Your 
 // Single practice hub; preserve existing quiz engine and training history.
 V.SkillQuiz=oldPractice;
 V.Training=()=>V.Practice();
-V.Practice=()=>`<header class="head"><div><small>LEARN BY DOING</small><h1>Practice Arena</h1><p>${esc(s.goal)} · Build practical skills</p></div><button class="b g" data-a="go:Journey">Career roadmap</button></header><section class="card practice-hero"><small>YOUR NEXT STEP</small><h2>Put your knowledge to work.</h2><p>Choose a lab below or test your knowledge with a career-specific quiz.</p><button class="b" data-a="go:SkillQuiz">${I('pen')} Start knowledge quiz</button></section><div class="practice-shortcuts"><button class="card" data-a="go:SkillQuiz">${I('check')}<strong>Knowledge quizzes</strong><small>Practice and review mistakes</small></button><button class="card" data-a="go:Arena">${I('trophy')}<strong>Quiz Arena</strong><small>Interactive challenges</small></button><button class="card" data-a="go:Interview">${I('chat')}<strong>Interview practice</strong><small>Prepare for your career</small></button><button class="card" data-a="go:Portfolio">${I('target')}<strong>Portfolio projects</strong><small>Apply your skills</small></button></div>${careerPractice(s.goal)||'<section class="card"><p>No resources for this career yet.</p></section>'}`;
+V.Practice=()=>`<header class="head"><div><small>LEARN BY DOING</small><h1>Practice Arena</h1><p>${esc(s.goal)} · Build practical skills</p></div><button class="b g" data-a="go:Journey">Career roadmap</button></header><section class="card practice-hero"><small>YOUR NEXT STEP</small><h2>Put your knowledge to work.</h2><p>Choose a lab below or test your knowledge with a career-specific quiz.</p><button class="b" data-a="go:SkillQuiz">${I('pen')} Start knowledge quiz</button></section><div class="practice-shortcuts"><button class="card" data-a="go:SkillQuiz">${I('check')}<strong>Knowledge quizzes</strong><small>Practice and review mistakes</small></button><button class="card" data-a="go:Arena">${I('trophy')}<strong>Quiz Arena</strong><small>Interactive challenges</small></button><button class="card" data-a="go:Portfolio">${I('target')}<strong>Portfolio projects</strong><small>Apply your skills</small></button></div>${careerPractice(s.goal)||'<section class="card"><p>No resources for this career yet.</p></section>'}`;
 
 
 // Compact mobile learning and AI workspace.
@@ -3381,7 +3380,7 @@ const aiQuick=document.createElement('button');aiQuick.className='ai-quick';aiQu
 const fullToday=V.Today, fullCalendar=V.Calendar, fullLearn=V.Journey;
 V.Today=()=>{const t=activePriority(), e=nextCalendarEvent(), done=s.tasks.filter(x=>x.d).length;const base=fullToday();const tasks=base.slice(base.indexOf('<section class="card"><div class="between"><h2>Tasks'),base.indexOf('<div class="clean-side">'));return `<header class="head"><div><small>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</small><h1>Today</h1><p>One step closer to your goal.</p></div></header><section class="flow-hero"><small>YOUR NEXT STEP</small><h2>${esc(t?.t||e?.title||'Continue your learning path')}</h2><p>${t?'Your priority task':e?calendarLabel(e.date)+' · '+esc(e.time):esc(s.goal)}</p><button class="b" ${t?'data-flow-tasks':`data-a="go:${e?'Calendar':'Journey'}"`}>${t?'View tasks':e?'View schedule':'Continue learning'} →</button></section><div class="flow-progress"><span>${done} of ${s.tasks.length} tasks complete</span><strong>${roadmapPercent()}% career progress</strong></div><div id="flow-tasks">${tasks}</div><section class="card flow-next"><div><small>UPCOMING</small><h3>${esc(e?.title||'No upcoming events')}</h3><p>${e?calendarLabel(e.date)+' · '+esc(e.time):'Make time for your next lesson.'}</p></div><button class="b g" data-a="go:Calendar">Calendar</button></section>`};
 V.Journey=()=>fullLearn().replace('LEARNING PATH','YOUR LEARNING PATH').replace('>Goals</button>','>Change goal</button>').replace(/<button class="b" data-a="go:Coach">.*?<\/button>/,'').replace('>Schedule</button>','>Create study plan</button>').replace('Full roadmap & resources','Detailed roadmap & resources');
-V.Practice=()=>`<header class="head"><div><h1>Practice</h1><p>${esc(s.goal)} · Learn by doing</p></div></header><section class="flow-hero"><small>RECOMMENDED</small><h2>Test your knowledge</h2><p>Review what you know and find what to study next.</p><button class="b" data-a="go:SkillQuiz">Start practice quiz →</button></section><section class="card flow-menu"><h2>More ways to practice</h2>${[['Arena','trophy','Timed challenge','Quick questions against the clock'],['Interview','chat','Interview practice','Prepare for job interviews'],['Portfolio','target','Projects','Build a practical portfolio']].map(([p,i,n,d])=>`<button data-a="go:${p}">${I(i,22)}<span><strong>${n}</strong><small>${d}</small></span>${I('right')}</button>`).join('')}</section>${careerPractice(s.goal)||''}`;
+V.Practice=()=>`<header class="head"><div><h1>Practice</h1><p>${esc(s.goal)} · Learn by doing</p></div></header><section class="flow-hero"><small>RECOMMENDED</small><h2>Test your knowledge</h2><p>Review what you know and find what to study next.</p><button class="b" data-a="go:SkillQuiz">Start practice quiz →</button></section><section class="card flow-menu"><h2>More ways to practice</h2>${[['Arena','trophy','Timed challenge','Quick questions against the clock'],['Portfolio','target','Projects','Build a practical portfolio']].map(([p,i,n,d])=>`<button data-a="go:${p}">${I(i,22)}<span><strong>${n}</strong><small>${d}</small></span>${I('right')}</button>`).join('')}</section>${careerPractice(s.goal)||''}`;
 V.Calendar=()=>{let h=fullCalendar();h=h.replace(/<section class="card"><h2>Adaptive study schedule<\/h2>[\s\S]*?<\/section>/,m=>m.includes('adaptive-undo')?m:'');h=h.replace(/<button class="b g" data-a="go:Adaptive">Reschedule study sessions<\/button>/,'');h=h.replace(/<button class="b g" id="calendar-pro-reset">Reset study plan<\/button>/,'<details class="flow-reset"><summary>Plan options</summary><button class="b g" id="calendar-pro-reset">Reset study plan</button></details>');return h};
 V.More=()=>`<header class="head"><div><h1>More</h1><p>Tools for your learning journey.</p></div></header>${[['Learning tools',[['Coach','chat','AI Coach','Ask questions or generate a plan'],['Academic','book','Academic tools','Manage college learning'],['Focus','bolt','Focus timer','Study without distractions']]],['Your account',[['Profile','user','Profile','Personal information'],['Settings','gear','Settings','Preferences and data']]],['Extras',[['Growth','bolt','Personal growth','Activity tracking'],['Glory','trophy','Achievements','XP and badges'],['Discover','compass','Explore careers','Discover new paths'],['Community','user','Community','Community tools']]]].map(([n,items])=>`<section class="card flow-menu"><h2>${n}</h2>${items.map(([p,i,t,d])=>`<button data-a="go:${p}">${I(i,22)}<span><strong>${t}</strong><small>${d}</small></span>${I('right')}</button>`).join('')}</section>`).join('')}`;
 if(!aiQuick.isConnected) document.body.append(aiQuick);
@@ -3435,7 +3434,7 @@ V.PlanManager=()=>smoothManager().replace(/<details class="card"><summary>Plan o
 const modernTodayBase=V.Today;
 V.Today=()=>{const pct=Math.max(0,Math.min(100,Number(roadmapPercent())||0));let h=modernTodayBase();return h.replace('<section class="flow-hero">',`<section class="modern-career"><div><small>ACTIVE CAREER</small><h2>${esc(s.goal)}</h2><p>Roadmap progress</p><button class="b" data-a="go:Journey">Continue learning →</button></div><div class="modern-ring" style="--pct:${pct}%" aria-label="${pct}% career progress"><b>${pct}%</b></div></section><section class="flow-hero">`)};
 const modernPracticeBase=V.Practice;
-V.Practice=()=>modernPracticeBase().replace(/<section class="card flow-menu"><h2>More ways to practice<\/h2>[\s\S]*?<\/section>/,`<h2 class="modern-title">Practice your skills</h2><div class="modern-practice">${[['SkillQuiz','check','Knowledge quizzes','Review what you know'],['Arena','trophy','Timed challenge','Challenge yourself'],['Interview','chat','Interview practice','Prepare for technical questions'],['Portfolio','target','Portfolio projects','Build practical experience']].map(([p,i,n,d])=>`<button class="card" data-a="go:${p}">${I(i,24)}<strong>${n}</strong><small>${d}</small></button>`).join('')}</div>`);
+V.Practice=()=>modernPracticeBase().replace(/<section class="card flow-menu"><h2>More ways to practice<\/h2>[\s\S]*?<\/section>/,`<h2 class="modern-title">Practice your skills</h2><div class="modern-practice">${[['SkillQuiz','check','Knowledge quizzes','Review what you know'],['Arena','trophy','Timed challenge','Challenge yourself'],['Portfolio','target','Portfolio projects','Build practical experience']].map(([p,i,n,d])=>`<button class="card" data-a="go:${p}">${I(i,24)}<strong>${n}</strong><small>${d}</small></button>`).join('')}</div>`);
 // A profile shortcut is available on every mobile screen without adding a sixth tab.
 
 
@@ -3449,12 +3448,12 @@ const nowraOriginalRender=render;
 render=function(){if(page!==nowraLastPage){if(!nowraReturning)nowraBackStack.push(nowraLastPage);nowraLastPage=page;}nowraOriginalRender();const w=document.querySelector('#main>.w');if(w&&(nowraBackStack.length||page!=='Today')){const b=document.createElement('button');b.type='button';b.className='app-back';b.setAttribute('aria-label','Go back to previous screen');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Back';b.addEventListener('click',()=>{nowraReturning=true;page=nowraBackStack.pop()||'Today';try{render();window.scrollTo(0,0)}finally{nowraReturning=false}});w.prepend(b);}};
 
 V.Practice=()=>`<div class="lab-home"><header class="lab-heading"><small>NOWRA / PRACTICE LAB</small><h1>Learn by doing.</h1><p>${esc(s.goal)} · Training workspace</p></header><section class="lab-quiz"><small>01 / KNOWLEDGE CHECK</small><h2>Quiz Arena</h2><p>Review what you know at your own pace or challenge yourself against the clock.</p><div class="lab-actions"><button data-a="go:SkillQuiz">Review questions <span>→</span></button><button data-a="go:Arena">Timed quiz <span>→</span></button></div></section><section class="lab-section"><small>02 / HANDS-ON TRAINING</small><h2>Hands-on labs</h2><p>Choose a tool for your active career.</p><div class="lab-resources">${(rolePractice[s.goal]||[]).map((id,i)=>{const [name,type,desc,url]=practiceResources[id];return `<article class="lab-resource"><div class="lab-number">${String(i+1).padStart(2,'0')}</div><div><small>${esc(type)}</small><h3>${esc(name)}</h3><p>${esc(desc)}</p>${officialLink('Launch lab',url)}</div></article>`}).join('')||'<p>No labs listed for this career yet.</p>'}</div><p class="lab-note">External platforms may require an account or payment. Use only authorized training environments.</p></section><section class="lab-section"><small>03 / APPLY YOUR SKILLS</small><h2>Build projects</h2><p>Document your work, skills and results in your personal project portfolio.</p><button class="lab-primary" data-a="go:Portfolio">Open project workspace →</button></section></div>`;
-const labPreviousMore=V.More;V.More=()=>labPreviousMore()+`<section class="card"><h2>Career preparation</h2><p>Prepare for technical interviews.</p><button class="b g" data-a="go:Interview">Interview practice →</button></section>`;
+const labPreviousMore=V.More;
 
 // Consolidated Today and Practice entry points.
 V.Today=()=>{const pct=Math.max(0,Math.min(100,Number(roadmapPercent())||0));return modernTodayBase().replace(/<section class="flow-hero">[\s\S]*?<\/section>/,`<section class="modern-career simple-career"><div><small>ACTIVE CAREER</small><h2>${esc(s.goal)}</h2><p>Roadmap progress</p><button class="b" data-a="go:Journey">Continue learning →</button></div><div class="modern-ring" style="--pct:${pct}%" aria-label="${pct}% career progress"><b>${pct}%</b></div></section>`).replace(/<div class="flow-progress">[\s\S]*?<\/div>/,'');};
 V.Practice=()=>`<div class="lab-home simple-practice"><header class="lab-heading"><h1>Practice</h1><p>${esc(s.goal)}</p></header><section class="lab-quiz"><h2>Quiz Arena</h2><p>Five questions · 15 seconds each · Earn XP</p><button data-a="go:Arena">Start quiz <span>→</span></button></section><section class="lab-section"><h2>Hands-on labs</h2><div class="lab-resources">${(rolePractice[s.goal]||[]).map(id=>{const [name,type,desc,url]=practiceResources[id];return `<article class="lab-resource"><div><h3>${esc(name)}</h3><p>${esc(desc)}</p>${officialLink('Open lab',url)}</div></article>`}).join('')||'<p>No labs listed for this career yet.</p>'}</div><p class="lab-note">External labs may require an account or payment. Use authorized training environments only.</p></section></div>`;
-V.More=()=>labPreviousMore()+`<section class="card"><h2>Career preparation</h2><button class="b g" data-a="go:Interview">Interview practice</button><button class="b g" data-a="go:Portfolio">Project portfolio</button><button class="b g" data-a="go:SkillQuiz">Self-paced review</button></section>`;
+V.More=()=>labPreviousMore()+`<section class="card"><h2>Career preparation</h2><button class="b g" data-a="go:Portfolio">Project portfolio</button><button class="b g" data-a="go:SkillQuiz">Self-paced review</button></section>`;
 const refinedRender=render;render=function(){refinedRender();const strip=document.querySelector(".date-scale"),active=strip?.querySelector(".chosen");if(active)strip.scrollLeft=active.offsetLeft-strip.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;};
 
 // Unified visual identity and direct feature access.
@@ -3462,7 +3461,7 @@ const accessLinks=(items)=>`<div class="direct-grid">${items.map(([p,i,n])=>`<bu
 // Experience edition: one workspace per feature, shared navigation.
 const uxToday=V.Today, uxLearn=V.Journey, uxCalendar=V.Calendar, uxPractice=V.Practice;
 PG.splice(0,PG.length,['Today','home'],['Journey','openbook'],['Calendar','cal'],['Practice','pen'],['More','more']);
-const uxGroups=[['Journey','Certs','Careers','Roadmap','Goals','LearningDetails'],['Calendar','Planner','PlanManager','Adaptive'],['Practice','Arena','SkillQuiz','Training'],['Profile','Growth','Glory','Settings','More','Academic','Discover','Application','Community','Decision','Openings','Partners','Knowledge','Mentor','MentorExam','Focus','DiscoverOriginal','AcademicOriginal','Portfolio','Interview','AuraNotifications','AuraPreferences']];
+const uxGroups=[['Journey','Certs','Careers','Roadmap','Goals','LearningDetails'],['Calendar','Planner','PlanManager','Adaptive'],['Practice','Arena','SkillQuiz','Training'],['Profile','Growth','Glory','Settings','More','Academic','Discover','Application','Community','Decision','Openings','Partners','Knowledge','Mentor','MentorExam','Focus','DiscoverOriginal','AcademicOriginal','Portfolio','AuraNotifications','AuraPreferences']];
 const uxTabs=[ [['Journey','Roadmap'],['Certs','Certifications'],['Careers','Careers']], [['Calendar','Calendar'],['Planner','Study plan']], [['Practice','Labs'],['Arena','Quiz'],['SkillQuiz','Review'],['Portfolio','Projects'],['Interview','Interview']], [['Profile','Account'],['Growth','Progress'],['Glory','Awards'],['Settings','Settings'],['More','Other tools']] ];
 V.Today=()=>uxToday().replace('<p>One step closer to your goal.</p>','').replace('<p>Roadmap progress</p>','');
 V.Journey=()=>uxLearn();
@@ -3725,7 +3724,7 @@ document.addEventListener('change',e=>{if(e.target.hasAttribute('data-a35-select
 // v1.2: canonical workspace navigation and contextual controls.
 uxTabs[0]=[['Journey','My path'],['AllRoadmaps','Explore'],['StudyLibrary','Subjects'],['Certs','Certifications']];
 uxTabs[2]=[['Practice','Labs'],['Arena','Quiz & review']];
-V.More=()=>`<div class="head"><h1>Extra tools</h1></div>${a32Group('Career & education',[['Academic','Academic navigator','Degree and transfer planning','book'],['Discover','Opportunities','Career resources and applications','compass']])}${a32Group('Career preparation',[['Portfolio','Projects','Build and track your portfolio','brief'],['Interview','Interview practice','Prepare for your next interview','chat']])}${a32Group('Study support',[['Focus','Focus timer','Study without distractions','bolt']])}`;
+V.More=()=>`<div class="head"><h1>Extra tools</h1></div>${a32Group('Career & education',[['Academic','Academic navigator','Degree and transfer planning','book'],['Discover','Opportunities','Career resources and applications','compass']])}${a32Group('Career preparation',[['Resume','Resume Generator','Create and print your resume','pen'],['Portfolio','Projects','Build and track your portfolio','brief']])}${a32Group('Study support',[['Focus','Focus timer','Study without distractions','bolt']])}`;
 const a12Discover=V.Discover;V.Discover=()=>a12Discover()+a32Group('Applications',[['Application','Manage applications','Drafts, requirements and deadlines']]);
 const a12Arena=V.Arena;V.Arena=()=>a12Arena()+(!a101Countdown&&(!arena||arena.finished)?`<details class="card"><summary>Knowledge review & exam preparation</summary>${a32Row('SkillQuiz','Knowledge review','Practice topics and review mistakes')}</details>`:'');
 const a12Render=render;render=function(){a12Render();const w=document.querySelector('#main>.w');if(!w)return;
@@ -3778,6 +3777,308 @@ render=function(){a132Calendar();if(page!=='Calendar')return;
  const legend=document.querySelector('#main .plan-legend');if(legend)legend.innerHTML='<span class="a132-key study">Planned</span><span class="a132-key partial">In progress</span><span class="a132-key done">Completed</span><span class="a132-key other">Other event</span>';
  const caption=document.querySelector('#main .plan-caption');if(caption){const rows=visible.filter(x=>x.date.startsWith(ld(new Date(month.getFullYear(),month.getMonth(),1)).slice(0,7))),study=rows.filter(isStudyPlanEvent);caption.textContent=`${study.length} study sessions · ${study.filter(adaptiveFinished).length} completed · ${rows.length-study.length} other events`}
 };
+function openCalendarDay(date) {
+  sel = date;
+  ed = null;
+  calendarEditing = false;
+  render();
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'a33-dialog calendar-day-dialog';
+  dialog.setAttribute('aria-labelledby', 'calendar-day-title');
+
+  function showDay() {
+    const items = s.events.filter(item => item.date === date).sort(bySchedule);
+    dialog.innerHTML = `<h2 id="calendar-day-title">${calendarLabel(date)}</h2>
+      <div role="alert"></div>
+      ${items.map(item => `<article class="agenda-item">
+        <h3>${esc(item.title)}</h3><p>${esc(item.time)} · ${esc(item.minutes || 60)} min${adaptiveFinished(item) ? ' · Completed' : ''}</p>
+        <div class="row"><button class="b g" data-edit-day="${esc(item.id)}" aria-label="Edit ${esc(item.title)}">Edit</button>
+        <button class="b g" data-delete-day="${esc(item.id)}" aria-label="Delete ${esc(item.title)}">Delete</button></div>
+      </article>`).join('') || '<p>No plans scheduled.</p>'}
+      <div class="row"><button class="b" data-add-day>Add plan</button><button class="b g" data-close-day>Close</button></div>`;
+    if (dialog.open) dialog.querySelector('[data-add-day]').focus();
+  }
+
+  function updateEvents(events) {
+    const previous = s.events;
+    s.events = events;
+    if (!save()) {
+      s.events = previous;
+      dialog.querySelector('[role="alert"]').textContent = 'Could not save your changes.';
+      return;
+    }
+    render();
+    showDay();
+  }
+
+  function editDay(item) {
+    dialog.innerHTML = `<h2 id="calendar-day-title">${item ? 'Edit calendar item' : 'Add plan'}</h2>
+      <form class="form-stack">
+        <label>Title<input name="title" required maxlength="180" value="${esc(item?.title || '')}"></label>
+        <label>Date<input name="date" type="date" required value="${esc(item?.date || date)}"></label>
+        <label>Time<input name="time" type="time" required value="${esc(item?.time || '18:00')}"></label>
+        <label>Minutes<input name="minutes" type="number" required min="5" max="720" value="${Number(item?.minutes) || 60}"></label>
+        <p role="alert"></p><div class="row"><button class="b">Save</button>
+        <button type="button" class="b g" data-back-day>Cancel</button></div>
+      </form>`;
+    const form = dialog.querySelector('form');
+    form.elements.title.focus();
+    form.onsubmit = event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const fields = new FormData(form);
+      const updated = {
+        ...(item || {id: rid(), source: 'planner', type: 'Study session', goal: s.goal,
+          sequenceId: rid(), planName: fields.get('title').trim(), reminder: 15}),
+        title: fields.get('title').trim(), date: fields.get('date'), time: fields.get('time'),
+        minutes: Number(fields.get('minutes')), notified: false
+      };
+      const error = pmCheck([updated], item ? [item.id] : []);
+      if (error) {
+        form.querySelector('[role="alert"]').textContent = error;
+        return;
+      }
+      updateEvents(s.events.filter(row => row.id !== updated.id).concat(updated));
+    };
+  }
+
+  dialog.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-close-day')) dialog.close();
+    if (button.hasAttribute('data-back-day')) showDay();
+    if (button.hasAttribute('data-add-day')) editDay();
+    if (button.dataset.editDay) {
+      const item = s.events.find(row => row.id === button.dataset.editDay);
+      if (item) editDay(item);
+    }
+    if (button.dataset.deleteDay) {
+      const item = s.events.find(row => row.id === button.dataset.deleteDay);
+      if (item && window.confirm(`Delete “${item.title}”?`)) {
+        updateEvents(s.events.filter(row => row.id !== item.id));
+      }
+    }
+  });
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    document.querySelector(`.plan-day[data-a="day:${date}"]`)?.focus();
+  });
+  showDay();
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+document.addEventListener('click', event => {
+  const day = event.target.closest('.plan-day[data-a^="day:"]');
+  if (page !== 'Calendar' || !day) return;
+  event.stopImmediatePropagation();
+  openCalendarDay(day.dataset.a.slice(4));
+}, true);
+
+const blankResumeExperience = () => ({role: '', employer: '', location: '', start: '', end: '', present: false, dates: '', details: ''});
+const blankResumeEducation = () => ({degree: '', school: '', location: '', start: '', end: '', gpa: '', coursework: ''});
+const resumeExperienceFields = ['role', 'employer', 'location', 'start', 'end', 'dates', 'details'];
+const resumeEducationFields = ['degree', 'school', 'location', 'start', 'end', 'gpa', 'coursework'];
+
+function resumeDraft() {
+  const draft = s.resume || {};
+  return {
+    firstName: s.firstName || '', lastName: s.lastName || '', email: '', phone: '', summary: '', skills: '',
+    ...draft,
+    education: typeof draft.education === 'string' ? draft.education : '',
+    schools: draft.schools || [blankResumeEducation()],
+    experience: draft.experience || [blankResumeExperience()],
+    certificates: draft.certificates || {}
+  };
+}
+function resumeCertifications() {
+  const names = new Set([...Object.keys(s.certs || {}), ...Object.keys(s.connected?.cert || {})]);
+  return [...names].filter(name => certState(name) === 'passed')
+    .sort((a, b) => a.localeCompare(b))
+    .filter((name, index, all) => all.findIndex(other => other.toLowerCase() === name.toLowerCase()) === index);
+}
+function resumeInput(label, name, value = '', type = 'text') {
+  return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}"></label>`;
+}
+function resumeTextarea(label, name, value = '') {
+  return `<label>${label}<textarea name="${name}" rows="3">${esc(value)}</textarea></label>`;
+}
+
+V.Resume = () => {
+  const draft = resumeDraft();
+  return `<div class="head"><h1>Resume Generator</h1></div>
+    <form id="resume-form" class="card resume-form" novalidate>
+      <label>First name<input name="firstName" autocomplete="given-name" required value="${esc(draft.firstName)}"></label>
+      <label>Last name<input name="lastName" autocomplete="family-name" required value="${esc(draft.lastName)}"></label>
+      ${resumeInput('Email', 'email', draft.email, 'email')}
+      ${resumeInput('Phone', 'phone', draft.phone, 'tel')}
+      ${resumeTextarea('Professional summary', 'summary', draft.summary)}
+      <h2>Work experience</h2>
+      ${draft.experience.map((entry, index) => `<fieldset data-resume-job><legend>Experience ${index + 1}</legend>
+        ${resumeInput('Job title', 'role', entry.role)}
+        ${resumeInput('Employer', 'employer', entry.employer)}
+        ${resumeInput('Location', 'location', entry.location)}
+        ${resumeInput('Start date', 'start', entry.start, 'month')}
+        ${resumeInput('End date', 'end', entry.end, 'month')}
+        <label><input type="checkbox" name="present" ${entry.present ? 'checked' : ''}> Currently working here</label>
+        ${entry.dates ? resumeInput('Previous date text (clear when replacing with dates above)', 'dates', entry.dates) : '<input name="dates" type="hidden" value="">'}
+        ${resumeTextarea('Achievements — one bullet per line', 'details', entry.details)}
+        ${draft.experience.length > 1 ? `<button type="button" class="b g" data-resume-remove="experience:${index}">Remove experience ${index + 1}</button>` : ''}
+      </fieldset>`).join('')}
+      <button class="b g" type="button" data-resume-add="experience">Add experience</button>
+      <h2>Education</h2>
+      ${draft.education ? resumeTextarea('Previous education text (clear when replacing with entries below)', 'education', draft.education) : '<input type="hidden" name="education" value="">'}
+      ${draft.schools.map((entry, index) => `<fieldset data-resume-school><legend>Education ${index + 1}</legend>
+        ${resumeInput('Degree', 'degree', entry.degree)}
+        ${resumeInput('School', 'school', entry.school)}
+        ${resumeInput('Location', 'location', entry.location)}
+        ${resumeInput('Start date', 'start', entry.start, 'month')}
+        ${resumeInput('End date', 'end', entry.end, 'month')}
+        ${resumeInput('GPA (optional)', 'gpa', entry.gpa)}
+        ${resumeTextarea('Relevant coursework (optional)', 'coursework', entry.coursework)}
+        ${draft.schools.length > 1 ? `<button type="button" class="b g" data-resume-remove="schools:${index}">Remove education ${index + 1}</button>` : ''}
+      </fieldset>`).join('')}
+      <button class="b g" type="button" data-resume-add="schools">Add education</button>
+      ${resumeTextarea('Professional skills — one bullet per line', 'skills', draft.skills)}
+      <h2>Certificates</h2>
+      ${resumeCertifications().map(name => {
+        const certificate = draft.certificates[name] || {};
+        const date = certificate.date ?? s.connected?.cert?.[name]?.date ?? '';
+        return `<fieldset data-resume-cert="${esc(name)}"><legend>${esc(name)}</legend>
+          ${resumeInput('Completion date (optional)', 'date', date, 'date')}
+          ${resumeTextarea('Description — one bullet per line (optional)', 'description', certificate.description)}
+        </fieldset>`;
+      }).join('') || '<p>Mark certifications as passed in Certifications to include them here.</p>'}
+      <p role="alert" id="resume-error"></p>
+      <button type="submit" class="b">Preview resume</button>
+    </form>
+    <div id="resume-output" hidden><div class="row"><button type="button" class="b" data-resume-print>Print / Save as PDF</button></div>
+      <article id="resume-preview" tabindex="-1" aria-label="Resume preview"></article></div>`;
+};
+
+function persistResume(form) {
+  const data = new FormData(form);
+  const previous = s.resume;
+  const draft = resumeDraft();
+  const readEntries = (selector, fields) => [...form.querySelectorAll(selector)].map(fieldset =>
+    Object.fromEntries(fields.map(field => [field, fieldset.querySelector(`[name="${field}"]`).value]))
+  );
+  const certificates = {...draft.certificates};
+  for (const fieldset of form.querySelectorAll('[data-resume-cert]')) {
+    certificates[fieldset.dataset.resumeCert] = {
+      date: fieldset.querySelector('[name="date"]').value,
+      description: fieldset.querySelector('[name="description"]').value
+    };
+  }
+  s.resume = {
+    ...draft,
+    ...Object.fromEntries(['firstName', 'lastName', 'email', 'phone', 'summary', 'education', 'skills'].map(field => [field, data.get(field)])),
+    experience: readEntries('[data-resume-job]', resumeExperienceFields).map((entry, index) => ({
+      ...entry, present: form.querySelectorAll('[data-resume-job]')[index].querySelector('[name="present"]').checked
+    })),
+    schools: readEntries('[data-resume-school]', resumeEducationFields),
+    certificates
+  };
+  if (save()) {
+    form.querySelector('[role="alert"]').textContent = '';
+    return true;
+  }
+  s.resume = previous;
+  form.querySelector('[role="alert"]').textContent = 'Could not save your resume.';
+  return false;
+}
+
+function resumeBullets(text) {
+  const lines = String(text || '').split('\n').map(line => line.trim().replace(/^[•*-]\s+/, '')).filter(Boolean);
+  return lines.length ? `<ul>${lines.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : '';
+}
+function resumeDate(value) {
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(value || '')) return '';
+  return new Date(value.slice(0, 7) + '-01T12:00:00').toLocaleDateString('en-US', {month: 'short', year: 'numeric'});
+}
+function resumeDateRange(entry) {
+  const dates = [resumeDate(entry.start), entry.present ? 'Present' : resumeDate(entry.end)].filter(Boolean).join(' – ');
+  return dates || entry.dates || '';
+}
+function resumeSection(title, content) {
+  return content ? `<section><h3>${title}</h3>${content}</section>` : '';
+}
+function showResumePreview() {
+  const draft = resumeDraft();
+  const jobs = draft.experience.filter(entry => [...resumeExperienceFields].some(field => String(entry[field] || '').trim()));
+  const schools = draft.schools.filter(entry => resumeEducationFields.some(field => String(entry[field] || '').trim()));
+  const preview = document.getElementById('resume-preview');
+  preview.innerHTML = `<header><h2>${esc(draft.firstName.trim())} ${esc(draft.lastName.trim())}</h2>
+    ${draft.email.trim() ? `<p>${esc(draft.email.trim())}</p>` : ''}
+    ${draft.phone.trim() ? `<p>${esc(draft.phone.trim())}</p>` : ''}</header>
+    ${resumeSection('Professional Summary', draft.summary.trim() ? `<p>${esc(draft.summary.trim())}</p>` : '')}
+    ${resumeSection('Work Experience', jobs.map(job => `<div class="resume-entry">
+      <div class="resume-entry-heading"><h4>${esc(job.role)}</h4><span>${esc(resumeDateRange(job))}</span></div>
+      <p class="resume-organization">${[job.employer, job.location].filter(Boolean).map(esc).join(' – ')}</p>
+      ${resumeBullets(job.details)}</div>`).join(''))}
+    ${resumeSection('Education', (draft.education.trim() ? `<p>${esc(draft.education.trim())}</p>` : '') + schools.map(school => `<div class="resume-entry">
+      <div class="resume-entry-heading"><h4>${esc(school.degree)}</h4><span>${esc(resumeDateRange(school))}</span></div>
+      <p class="resume-organization">${[school.school, school.location].filter(Boolean).map(esc).join(' – ')}</p>
+      ${resumeBullets([school.gpa ? 'GPA: ' + school.gpa : '', school.coursework ? 'Relevant Coursework: ' + school.coursework : ''].filter(Boolean).join('\n'))}</div>`).join(''))}
+    ${resumeSection('Professional Skills', resumeBullets(draft.skills))}
+    ${resumeSection('Certificates', resumeCertifications().map(name => {
+      const certificate = draft.certificates[name] || {};
+      return `<div class="resume-entry"><div class="resume-entry-heading"><h4>${esc(name)}</h4>
+        <span>${esc(resumeDate(certificate.date ?? s.connected?.cert?.[name]?.date))}</span></div>
+        ${resumeBullets(certificate.description)}</div>`;
+    }).join(''))}`;
+  preview.parentElement.hidden = false;
+  preview.focus({preventScroll: true});
+  preview.scrollIntoView({behavior: document.documentElement.dataset.reduceMotion === 'true' ? 'instant' : 'smooth', block: 'start'});
+}
+
+document.addEventListener('input', event => {
+  const form = event.target.closest('#resume-form');
+  if (!form) return;
+  persistResume(form);
+  document.getElementById('resume-output').hidden = true;
+});
+
+document.addEventListener('submit', event => {
+  if (event.target.id !== 'resume-form') return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const form = event.target;
+  if (!form.elements.firstName.value.trim() || !form.elements.lastName.value.trim()) {
+    form.querySelector('[role="alert"]').textContent = 'Enter both your first and last name.';
+    (!form.elements.firstName.value.trim() ? form.elements.firstName : form.elements.lastName).focus();
+    return;
+  }
+  if (!form.reportValidity()) return;
+  if (persistResume(form)) showResumePreview();
+}, true);
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-resume-add], [data-resume-remove], [data-resume-print]');
+  if (!button) return;
+  if (button.hasAttribute('data-resume-print')) {
+    showResumePreview();
+    window.print();
+    return;
+  }
+  const form = button.closest('form');
+  if (!persistResume(form)) return;
+  const adding = button.hasAttribute('data-resume-add');
+  const [collection, index] = adding ? [button.dataset.resumeAdd] : button.dataset.resumeRemove.split(':');
+  const previous = s.resume[collection];
+  s.resume[collection] = adding ? [...previous, collection === 'schools' ? blankResumeEducation() : blankResumeExperience()]
+    : previous.filter((_, position) => position !== Number(index));
+  if (!save()) {
+    s.resume[collection] = previous;
+    form.querySelector('[role="alert"]').textContent = 'Could not save your resume.';
+    return;
+  }
+  render();
+  const selector = collection === 'schools' ? '[data-resume-school]' : '[data-resume-job]';
+  document.querySelector(adding ? `#resume-form ${selector}:last-of-type input` : `[data-resume-add="${collection}"]`)?.focus();
+});
+
 // Keep the visible page in the URL so refresh restores the same destination.
 const renderWithPageAddress = render;
 render = function() {

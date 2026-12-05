@@ -17,7 +17,12 @@ log.setLevel(logging.INFO)
 handler = RotatingFileHandler(ROOT / "nowra.log", maxBytes=500000, backupCount=2)
 handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
 log.addHandler(handler)
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+    telemetry={"logs": False},
+)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 app.mount("/assets", StaticFiles(directory=ROOT / "frontend"), name="assets")
 app.include_router(router)
