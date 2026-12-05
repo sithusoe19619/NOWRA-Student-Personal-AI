@@ -41,3 +41,19 @@ test('avoids daylight-saving gaps and elapsed times', () => {
   assert.equal(draft.rows[0].time, '03:00');
   assert.equal(scheduler.canSave(draft.rows, transition, [], new Date('2030-03-10T03:10')), false);
 });
+
+test('keeps relative and explicit meeting times distinct and resolves midnight',()=>{
+ const refs=scheduler.requestedTimes('in 15 mins and at 7pm today. in 15 mins is AI Challenge and 7pm is mentee meeting',new Date('2030-01-07T16:00'));
+ assert.equal(refs.length,2);assert.equal(refs[0].time,'16:15');assert.equal(refs[1].time,'19:00');
+ const midnight=scheduler.requestedTimes('in 15 mins',new Date('2030-01-07T23:55'))[0];
+ assert.equal(midnight.date,'2030-01-08');assert.equal(midnight.time,'00:10');
+});
+test('only real occupied intervals cause conflict and alternatives fit completely',()=>{
+ const row={date:'2030-01-07',time:'18:15',minutes:30};
+ assert.equal(scheduler.overlaps(row,[]).length,0);
+ const events=[{id:'busy',date:row.date,time:'18:00',minutes:60},{id:'later',date:row.date,time:'19:30',minutes:30}];
+ const slots=scheduler.availableTimes(row,events,now);
+ assert.equal(slots[0].time,'19:00');assert.equal(slots[1].time,'20:00');
+ assert.ok(slots.every(s=>!scheduler.overlaps(s,events).length));
+ assert.equal(scheduler.overlaps({...row,time:'19:00'},events).length,0);
+});

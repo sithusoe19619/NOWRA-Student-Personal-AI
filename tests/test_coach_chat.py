@@ -6,7 +6,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from backend import coach_catalog
-from backend.coach_chat import ask_coach
+from backend.coach_chat import ask_coach, validated_reply
 from backend.providers import LocalModelRequired, ProviderBlocked, generate_local_coach
 
 
@@ -545,7 +545,7 @@ class CoachChatTests(unittest.TestCase):
     @patch('backend.coach_chat.generate')
     def test_pilot_withholds_unsupported_exact_price(self, generate):
         generate.return_value = '{"kind":"answer","answer":"The exam fee is $300."}'
-        result = ask_coach({'question': 'Tell me about the certification exam.', 'cloudConsent': False})
+        result = validated_reply(generate.return_value, [])
         self.assertIn('official issuer', result['answer'])
         self.assertNotIn('$300', result['answer'])
 

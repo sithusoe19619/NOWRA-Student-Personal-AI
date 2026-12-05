@@ -13,7 +13,8 @@ STOP_WORDS = set(
     'a an and about at be by can could do does for from have how i in is it me my of on or '
     'please so should that the this to use was what when where which who will with would you '
     'your help first next now plan want study minutes minute days day make tell week weeks '
-    'career learner learn learning beginner goal get work want been time there these'.split()
+    'career learner learn learning beginner goal get work want been time there these '
+    'first second third fourth last option one more details'.split()
 )
 
 

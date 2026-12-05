@@ -12,7 +12,7 @@ test('a newly created chat sends its first message without a redundant status re
   let sequence = 0;
   const runtime = vm.createContext({
     localStorage: {getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value)},
-    nowraCoachSchedule: {dateKey: () => '2026-12-04'},
+    nowraCoachSchedule: {dateKey: () => '2026-12-04', requestedTimes: () => []},
     AbortController, AbortSignal, setTimeout, clearTimeout,
     document: {createElement: () => ({}), querySelector: () => null},
     window: {confirm: notice => { permissionNotices.push(notice); return true; }},
@@ -22,7 +22,7 @@ test('a newly created chat sends its first message without a redundant status re
       const body = JSON.parse(options.body);
       bodies.push(body);
       return {ok: true, json: async () => body.action === 'consent_options'
-        ? {learningContext: {}, coachProtocol: 9}
+        ? {learningContext: {}, coachProtocol: 17}
         : {answer: 'Hello!', sources: [], origin: 'gemini'}};
     },
   });
@@ -64,10 +64,10 @@ test('cloud plan details and personal messages remain available to follow-up req
   let submitted;
   const runtime = vm.createContext({
     localStorage: {getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value)},
-    nowraCoachSchedule: {dateKey: () => '2026-12-04'},
+    nowraCoachSchedule: {dateKey: () => '2026-12-04', requestedTimes: () => []},
     AbortController, AbortSignal, setTimeout, clearTimeout,
     fetch: async (url, options) => {
-      if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 9})};
+      if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 17})};
       submitted = JSON.parse(options.body);
       return {ok: true, json: async () => ({answer: 'Start by drawing the devices.', sources: [], origin: 'gemini'})};
     },
@@ -124,7 +124,7 @@ test('a submitted message survives refresh before a reply and can be retried', a
   function open(fetch) {
     const runtime = vm.createContext({
       localStorage: {getItem: key => stored.get(key), setItem: (key, value) => stored.set(key, value)},
-      nowraCoachSchedule: {dateKey: () => '2026-12-04'},
+      nowraCoachSchedule: {dateKey: () => '2026-12-04', requestedTimes: () => []},
       AbortController, AbortSignal, setTimeout, clearTimeout, fetch,
     });
     vm.runInContext(readFileSync(resolve(__dirname, '../frontend/js/coach-workspace.js'), 'utf8'), runtime);
@@ -135,7 +135,7 @@ test('a submitted message survives refresh before a reply and can be retried', a
     });
   }
   const first = open(async url => {
-    if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 9})};
+    if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 17})};
     return new Promise(resolve => { blockedReply = resolve; });
   });
   const pending = first.ask('Explain DNS', 'concept');
@@ -151,7 +151,8 @@ test('a submitted message survives refresh before a reply and can be retried', a
   const html = reloaded.view();
   assert.match(html, /Explain DNS/);
   assert.match(html, /Your message is saved/);
-  assert.match(html, /data-coach-retry/);
+  assert.doesNotMatch(html, /data-coach-retry/);
+  assert.match(html, />Explain DNS<\/textarea>/);
   blockedReply({ok: true, json: async () => ({answer: 'DNS resolves names.', sources: [], origin: 'gemini'})});
   await pending;
   saved = JSON.parse(stored.get('profile:coach-chats-v1'));

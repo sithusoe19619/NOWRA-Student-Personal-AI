@@ -13,7 +13,7 @@ const scripts = [...html.matchAll(/<script src="\/assets\/([^"]+)"/g)].map(match
 const styles = [...html.matchAll(/href="\/assets\/(css\/[^"]+)"/g)].map(match => ({
   name: match[1], code: readFileSync(resolve(root, 'frontend', match[1]), 'utf8'),
 }));
-const navigation = ['Today', 'Learn', 'Chat with NOWRA', 'Plan', 'Practice'];
+const navigation = ['Home', 'Learn', 'Chat with NOWRA', 'Plan', 'Practice'];
 const pages = ['Today', 'Roadmap', 'Certs', 'Calendar', 'Openings', 'Practice', 'Profile', 'Goals', 'More',
   'Planner', 'Academic', 'Settings', 'Glory', 'Arena', 'Journey', 'Training', 'Discover', 'Decision',
   'Application', 'Adaptive', 'Resume', 'Portfolio', 'Partners', 'Careers', 'Growth', 'Community',
@@ -77,7 +77,7 @@ function open(page = 'Today', options = {}) {
     tp: {}, completed: {},
   }));
   w.localStorage.setItem('nowra-mobile-guest:coach-chats-v1', JSON.stringify({selected: 'chat', chats: options.chats || [{
-    id: 'chat', goal: 'System Engineer', consent: true, cloudHistoryScope: 'chat', learning: {},
+    id: 'chat', goal: 'System Engineer', consent: true, workspacePermission: 2, cloudHistoryScope: 'chat', learning: {},
     history: [{r: 'u', m: 'Explain DNS', origin: 'gemini'},
       {r: 'c', m: 'DNS resolves domain names to IP addresses.', origin: 'gemini', sources: []}],
   }]}));
@@ -245,7 +245,7 @@ test('appearance preferences and selected-page restoration preserve the existing
 test('Coach remains reachable and Enter submits the same message using the saved chat permission', async () => {
   const sent = [];
   const app = open('Today', {fetch: async (url, options) => {
-    if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 9})};
+    if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 17})};
     if (url === '/api/coach') {
       sent.push(JSON.parse(options.body));
       return {ok: true, json: async () => ({answer: 'You can start with networking fundamentals.', origin: 'gemini', sources: []})};
@@ -272,7 +272,7 @@ test('Coach remains reachable and Enter submits the same message using the saved
 
 test('AI study activities still require schedule preview and approval before calendar saving', async () => {
   const app = open('Coach', {fetch: async url => {
-    if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 9})};
+    if (url === '/api/ai-status') return {ok: true, json: async () => ({coachProtocol: 17})};
     if (url === '/api/coach') return {ok: true, json: async () => ({
       answer: 'Practice Python with this short activity.', origin: 'gemini', sources: [],
       studyActivities: [{title: 'Write a Python loop', minutes: 15, sourceIds: []}],
@@ -316,7 +316,7 @@ test('phone, iPad, and desktop retain the same destinations and logo-only Coach 
       assert.equal(coach.hidden, false);
       assert.equal(d.querySelectorAll('.ai-quick').length, 1);
       assert.equal(coach.getAttribute('aria-label'), 'Chat with NOWRA');
-      assert.equal(coach.querySelector('img').src, d.querySelector('.mobile-brand .nowra-logo').src);
+      assert.equal(coach.querySelector('img').getAttribute('src'), '/assets/img/ai-logo-diamond.svg');
       assert.equal(coach.getAttribute('aria-current'), page === 'Coach' ? 'page' : null);
       assert.equal(d.querySelector('#main .return-bar, #main .app-back'), null);
       assert.equal(app.errors.length, 0, page);
@@ -599,4 +599,268 @@ test('resume preview preserves legacy drafts and formats structured CV fields af
     assert.equal(printed, true);
     assert.deepEqual(app.errors, []);
   } finally { app.close(); }
+});
+
+test('connected Chat reads a saved plan and applies a reviewed edit to the same session', async () => {
+ let request;
+ const app=open('Coach',{fetch:async(url,options)=>{
+  if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+  if(url==='/api/coach'){request=JSON.parse(options.body);return {ok:true,json:async()=>({answer:'Review the proposed change.',origin:'gemini',sources:[],workspaceOperations:[{entity:'session',action:'update',id:'session',data:{title:'Updated Python session',date:'2026-12-10'}}]})};}
+  return new Promise(()=>{});
+ }});
+ try {
+  const f=app.d.querySelector('#chatform');f.elements.m.value='Move my Python session to December 10';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));
+  await tick();await tick();
+  assert.equal(request.workspaceContext.plans[0].sessions[0].id,'session');
+  assert.equal(app.state().events[0].title,'Practice Python loops');
+  assert.ok(app.d.querySelector('[data-coach-apply]'));
+  app.d.querySelector('[data-coach-apply]').click();
+  assert.equal(app.state().events[0].id,'session');assert.equal(app.state().events[0].date,'2026-12-10');
+  app.d.querySelector('#nav [data-a="go:Calendar"]').click();
+  assert.equal(app.state().events[0].title,'Updated Python session');
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('personalized quiz results require a real Practice attempt', async()=>{
+ const app=open('Coach',{fetch:async(url)=>{
+  if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+  if(url==='/api/coach')return {ok:true,json:async()=>({answer:'Review this quiz.',origin:'gemini',sources:[],workspaceOperations:[{entity:'quiz',action:'add',data:{title:'DNS review',questions:[{prompt:'DNS resolves what?',choices:['Names','Fans','Screens','Batteries'],answer:0,explanation:'DNS resolves names to addresses.'}]}}]})};
+  return new Promise(()=>{});
+ }});
+ try{
+  const f=app.d.querySelector('#chatform');f.elements.m.value='Make a DNS quiz';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  app.d.querySelector('[data-coach-apply]').click();
+  assert.equal(app.state().workspace.quizzes[0].attempts.length,0);
+  app.d.querySelector('#nav [data-a="go:Practice"]').click();
+  app.d.querySelector('[data-personal-quiz]').click();
+  assert.equal(app.state().workspace.quizzes[0].attempts.length,0);
+  app.d.querySelector('[data-personal-answer="0"]').click();
+  assert.equal(app.state().workspace.quizzes[0].attempts[0].score,1);
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('Learn hands off its topic even when no chat exists',()=>{
+ const app=open('Journey',{chats:[]});
+ try{const button=app.d.querySelector('[data-ai-topic]');const topic=button.dataset.aiTopic;button.click();assert.match(app.d.querySelector('#chatform textarea').value,new RegExp(topic));assert.equal(app.errors.length,0);}finally{app.close();}
+});
+
+test('Chat has no persistent shortcuts and Send retries a failed message without duplicates',async()=>{
+ let attempts=0;
+ const app=open('Coach',{fetch:async(url)=>{
+  if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+  if(url==='/api/coach'){attempts++;if(attempts===1)throw Error('Temporary failure');return {ok:true,json:async()=>({answer:'What time would you like to study each day?',origin:'gemini',sources:[]})};}
+  return new Promise(()=>{});
+ }});
+ try{
+  function send(){const form=app.d.querySelector('#chatform');form.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));}
+  app.d.querySelector('#chatform textarea').value='Can you add a study plan for 3 days?';send();await tick();await tick();
+  assert.equal(app.d.querySelector('[data-coach-undo], [data-coach-retry]'),null);
+  assert.equal(app.d.querySelector('.ai-workspace [data-a^="go:"]'),null);
+  assert.equal(app.d.querySelector('#chatform textarea').value,'Can you add a study plan for 3 days?');
+  send();await tick();await tick();
+  const chat=JSON.parse(app.w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1')).chats[0];
+  assert.equal(chat.history.filter(m=>m.m==='Can you add a study plan for 3 days?').length,1);
+  assert.match(app.d.querySelector('#chat').textContent,/What time/);
+  assert.doesNotMatch(app.d.querySelector('.ai-workspace').textContent,/Waiting for Coach/);
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('an overlapping requested start is never moved automatically and offers all three resolutions',async()=>{
+ for(const resolution of ['edit-existing','remove-existing','edit-new']){
+  const app=open('Coach',{fetch:async(url)=>{
+   if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+   if(url==='/api/coach')return {ok:true,json:async()=>({answer:'I moved the session to 4:30 PM.',origin:'gemini',sources:[],workspaceOperations:[{entity:'session',action:'add',data:{title:'AI challenge study',date:'2026-12-11',time:'16:30',minutes:30,planName:'AI challenge'}}]})};
+   return new Promise(()=>{});
+  }});
+  try{
+   app.w.eval("s.events[0]={...s.events[0],title:'Midterm study',date:'2026-12-11',time:'14:00',minutes:150};save();");
+   const form=app.d.querySelector('#chatform');form.elements.m.value='sorry it was 3pm';form.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+   const panel=app.d.querySelector('.coach-conflict');assert.ok(panel,resolution);
+   assert.match(panel.textContent,/15:00/);assert.match(panel.textContent,/Midterm/);assert.doesNotMatch(app.d.querySelector('#chat').textContent,/I moved the session/);
+   assert.equal(panel.querySelectorAll('[data-coach-conflict]:not([data-coach-conflict="use-time"])').length,3);
+   assert.equal(app.state().events.length,1);assert.equal(app.state().events[0].time,'14:00');
+   panel.querySelector('[data-coach-conflict="'+resolution+'"]').click();
+   if(resolution!=='remove-existing'){
+    const edit=app.d.querySelector('#coach-conflict-edit');edit.elements.time.value=resolution==='edit-existing'?'11:00':'16:30';
+    edit.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));
+   }
+   assert.ok(app.d.querySelector('[data-coach-apply]'),resolution);assert.equal(app.state().events.length,1);
+   app.d.querySelector('[data-coach-apply]').click();
+   const rows=app.state().events;
+   if(resolution==='remove-existing'){assert.equal(rows.length,1);assert.equal(rows[0].time,'15:00');}
+   else {assert.equal(rows.length,2);assert.equal(rows.find(x=>x.title==='AI challenge study').time,resolution==='edit-new'?'16:30':'15:00');}
+   assert.equal(app.errors.length,0,resolution);
+  }finally{app.close();}
+ }
+});
+
+test('three-month Chat plan generates in batches and saves 65 sessions only after approval',async()=>{
+ let batches=0;
+ const app=open('Coach',{fetch:async(url,options)=>{
+  if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+  if(url==='/api/coach'){
+   const data=JSON.parse(options.body);
+   if(data.action==='plan_outline')return {ok:true,json:async()=>({outline:[{id:'p',title:'Network foundations',objective:'Build skills',sessions:data.slotCount}]})};
+   if(data.action==='plan_lessons'){batches++;return {ok:true,json:async()=>({lessons:data.slots.map(r=>({slotId:r.id,title:'Network lesson',objective:'Understand networking',exercise:'Draw a diagram',completionCheck:'Explain it',steps:[{minutes:45,instructions:'Practice networking',resourceId:''}]})),resources:[]})};}
+   return {ok:true,json:async()=>({answer:'Draft',sources:[],origin:'gemini',planRequest:{goal:'Network Engineer',durationUnit:'months',durationCount:3,minutes:45,weekdays:[1,2,3,4,5],startDate:'2027-01-04',startTime:'15:00'}})};
+  }
+  return new Promise(()=>{});
+ }});
+ try{
+  const before=app.state().events.length,f=app.d.querySelector('#chatform');f.elements.m.value='Plan Network Engineering for three months';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  app.d.querySelector('[data-plan-action="resume"]').click();for(let i=0;i<35;i++)await tick();
+  assert.equal(batches,13);assert.equal(app.state().events.length,before);
+  assert.ok(app.d.querySelector('[data-plan-action="save"]'));
+  app.d.querySelector('[data-plan-action="save"]').click();
+  assert.equal(app.state().events.length,before+65);assert.equal(app.state().goal,'System Engineer');
+  app.d.querySelector('[data-plan-action="open"]').click();assert.equal(app.d.querySelector('#main').dataset.page,'PlanManager');assert.match(app.d.querySelector('#main').textContent,/Understand networking/);
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('an incomplete long plan always shows a draft form and where reopens it without another model call',async()=>{
+ let calls=0;
+ const app=open('Coach',{fetch:async(url)=>{
+  if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+  if(url==='/api/coach'){calls++;return {ok:true,json:async()=>({answer:'Extracted requirements',sources:[],origin:'gemini',planRequest:{goal:'Network Engineer',durationUnit:'months',durationCount:3,minutes:45,weekdays:[1,2,3,4,5],startDate:'',startTime:''}})};}
+  return new Promise(()=>{});
+ }});
+ try{
+  async function send(text){const form=app.d.querySelector('#chatform');form.elements.m.value=text;form.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();}
+  await send('Can you generate a plan for a network engineer for 3 months?');
+  assert.ok(app.d.querySelector('#long-plan-details'));
+  assert.equal(app.d.querySelector('#long-plan-details [name="goal"]').value,'Network Engineer');
+  assert.equal(app.d.querySelector('#long-plan-details [name="minutes"]').value,'45');
+  await send('where?');
+  assert.equal(calls,1);assert.ok(app.d.querySelector('#long-plan-details'));
+  assert.match(app.d.querySelector('#chat').textContent,/still a draft/);
+  assert.equal(app.state().goal,'System Engineer');assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('research replies preserve citations and isolate provider attribution',async()=>{
+ const app=open('Coach',{fetch:async(url)=>{
+  if(url==='/api/ai-status')return {ok:true,json:async()=>({coachProtocol:17})};
+  if(url==='/api/coach')return {ok:true,json:async()=>({answer:'Exam fee: $425 USD (United States).',origin:'gemini',sources:[{id:'web-0',title:'Official exam fee',publisher:'comptia.org',url:'https://www.comptia.org/testing'}],research:{status:'complete',checkedAt:'2026-12-05T12:00:00Z',attribution:'<div>Search suggestions</div>'}})};
+  return new Promise(()=>{});
+ }});
+ try{
+  const f=app.d.querySelector('#chatform');f.elements.m.value='Cybersecurity exam fees?';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  assert.match(app.d.querySelector('#chat').textContent,/\$425/);
+  assert.match(app.d.querySelector('#chat').textContent,/Sources checked/);
+  assert.ok(app.d.querySelector('a[href="https://www.comptia.org/testing"]'));
+  const frame=app.d.querySelector('iframe[title="Google Search attribution"]');assert.ok(frame);
+  assert.ok(!frame.getAttribute('sandbox').includes('allow-scripts'));
+  assert.ok(!frame.getAttribute('sandbox').includes('allow-same-origin'));
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('reported meetings preserve both starts and ask durations without inventing a conflict',async()=>{
+ let calls=0;const app=open('Coach',{fetch:async(url)=>{if(url==='/api/coach')calls++;return new Promise(()=>{});}});
+ try{
+  app.w.eval("{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2030-01-07T10:00:00']));}static now(){return new RealDate('2030-01-07T10:00:00').valueOf();}};s.events=[];save();}");
+  const f=app.d.querySelector('#chatform');f.elements.m.value='can you create a plan for today? I have a meeting in 15 mins and at 7pm today. in 15 mins is for AI Challenge and 7pm is for mentee meeting';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  const text=app.d.querySelector('#chat').textContent;
+  assert.match(text,/10:15/);assert.match(text,/19:00/);assert.match(text,/no saved event occupies/);assert.match(text,/How long does each/);
+  assert.doesNotMatch(text,/select the session|cannot schedule/);assert.equal(calls,0);assert.equal(app.state().events.length,0);
+  const next=app.d.querySelector('#chatform');next.elements.m.value='what?';next.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();assert.equal(calls,0);
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('Chat opens the exact saved Resume Generator and its preview and PDF actions',async()=>{
+ let calls=0;const app=open('Coach',{fetch:async(url)=>{if(url==='/api/coach')calls++;return new Promise(()=>{});}});
+ try{
+  const form=app.d.querySelector('#chatform');form.elements.m.value='Can you generate my resume?';form.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  let resume=app.d.querySelector('#resume-form');assert.ok(resume);assert.equal(calls,0);
+  resume.elements.summary.value='Experienced in Linux lab projects.';resume.elements.summary.dispatchEvent(new app.w.Event('input',{bubbles:true}));
+  resume.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));
+  assert.equal(app.d.querySelector('#resume-output').hidden,false);assert.match(app.d.querySelector('#resume-preview').textContent,/Linux lab projects/);
+  let printed=0;app.w.print=()=>printed++;app.d.querySelector('[data-resume-print]').click();assert.equal(printed,1);
+  app.w.eval("page='Resume';render();");resume=app.d.querySelector('#resume-form');assert.equal(resume.elements.summary.value,'Experienced in Linux lab projects.');
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('conflicts offer a verified free time as a preview and require Apply',async()=>{
+ const app=open('Coach',{fetch:async(url)=>url==='/api/ai-status'?{ok:true,json:async()=>({coachProtocol:17})}:{ok:true,json:async()=>({answer:'Requested change',origin:'gemini',sources:[],workspaceOperations:[{entity:'session',action:'add',data:{title:'AI study',date:'2030-01-07',time:'15:00',minutes:30}}]})}});
+ try{
+  app.w.eval("{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2030-01-07T10:00:00']));}static now(){return new RealDate('2030-01-07T10:00:00').valueOf();}};s.events[0]={...s.events[0],date:'2030-01-07',time:'14:00',minutes:150,title:'Midterm'};save();}");
+  const f=app.d.querySelector('#chatform');f.elements.m.value='Add AI study at 3pm today for 30 minutes';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  assert.match(app.d.querySelector('#chat').textContent,/overlaps Midterm/);
+  const suggestion=app.d.querySelector('[data-coach-conflict="use-time"]');assert.ok(suggestion);assert.equal(suggestion.dataset.time,'16:30');suggestion.click();
+  assert.equal(app.state().events.length,1);assert.ok(app.d.querySelector('[data-coach-apply]'));app.d.querySelector('[data-coach-apply]').click();assert.equal(app.state().events.length,2);assert.equal(app.state().events[1].time,'16:30');
+ }finally{app.close();}
+});
+
+test('Chat overrides a model claim of a conflict when the requested interval is free',async()=>{
+ const app=open('Coach',{fetch:async(url)=>url==='/api/ai-status'?{ok:true,json:async()=>({coachProtocol:17})}:{ok:true,json:async()=>({answer:'I cannot schedule because that time is occupied.',origin:'gemini',sources:[]})}});
+ try{
+  app.w.eval("s.events=[];save();");
+  const f=app.d.querySelector('#chatform');f.elements.m.value='Schedule study at 7pm today for 30 minutes';f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();
+  const text=app.d.querySelector('#chat').textContent;assert.match(text,/no saved event occupies this 30-minute interval/);assert.doesNotMatch(text,/I cannot schedule|meeting commitments/);assert.equal(app.state().events.length,0);
+ }finally{app.close();}
+});
+
+test('reported meeting durations remain constraints when the model proposes study inside them',async()=>{
+ const app=open('Coach',{fetch:async(url)=>url==='/api/ai-status'?{ok:true,json:async()=>({coachProtocol:17})}:{ok:true,json:async()=>({answer:'Proposed study',origin:'gemini',sources:[],workspaceOperations:[{entity:'session',action:'add',data:{title:'Study',date:'2030-01-07',time:'10:15',minutes:30}}]})}});
+ try{
+  app.w.eval("{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2030-01-07T10:00:00']));}static now(){return new RealDate('2030-01-07T10:00:00').valueOf();}};s.events=[];save();}");
+  async function send(text){const f=app.d.querySelector('#chatform');f.elements.m.value=text;f.dispatchEvent(new app.w.Event('submit',{bubbles:true,cancelable:true}));await tick();await tick();}
+  await send('Create a plan for today. I have meetings in 15 mins and at 7pm.');
+  await send('30 minutes each, and study for 30 minutes.');
+  assert.equal(app.state().events.length,0);assert.match(app.d.querySelector('#chat').textContent,/overlaps Reported meeting/);
+  const alternative=app.d.querySelector('[data-coach-conflict="use-time"]');assert.ok(alternative);assert.equal(alternative.dataset.time,'10:45');alternative.click();
+  assert.ok(app.d.querySelector('[data-coach-apply]'));assert.equal(app.state().events.length,0);
+ }finally{app.close();}
+});
+
+test('each chat has a separate accessible delete action and deleting another chat preserves the open draft',()=>{
+ const chats=[{id:'chat',goal:'System Engineer',consent:true,workspacePermission:2,history:[{r:'u',m:'Current conversation'}]},
+              {id:'older',goal:'System Engineer',consent:null,history:[{r:'u',m:'Older conversation'}]}];
+ const app=open('Coach',{chats});
+ try{
+  const textarea=app.d.querySelector('#chatform textarea');textarea.value='Keep my unfinished message';textarea.dispatchEvent(new app.w.Event('input',{bubbles:true}));
+  const before=JSON.stringify(app.state().events);
+  const buttons=app.d.querySelectorAll('[data-coach-delete]');assert.equal(buttons.length,2);
+  const remove=app.d.querySelector('[data-coach-delete="older"]');assert.equal(remove.getAttribute('aria-label'),'Delete chat: Older conversation');assert.equal(remove.closest('[data-coach-open]'),null);
+  app.w.confirm=()=>true;
+  remove.click();
+  const saved=JSON.parse(app.w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1'));
+  assert.equal(saved.chats.length,1);assert.equal(saved.selected,'chat');assert.equal(saved.chats[0].composerDraft,'Keep my unfinished message');
+  assert.equal(app.d.querySelector('#chatform textarea').value,'Keep my unfinished message');assert.equal(JSON.stringify(app.state().events),before);assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+test('deleting the selected chat selects a remaining chat and deleting the last chat shows the empty state',()=>{
+ const chats=[{id:'chat',goal:'System Engineer',consent:true,workspacePermission:2,history:[{r:'u',m:'Delete this conversation'}]},
+              {id:'next',goal:'System Engineer',consent:true,workspacePermission:2,composerDraft:'Other draft',history:[{r:'u',m:'Keep this conversation'}]}];
+ const app=open('Coach',{chats});
+ try{
+  app.w.confirm=()=>true;
+  app.d.querySelector('[data-coach-delete="chat"]').click();
+  assert.equal(app.d.querySelector('[data-coach-open][aria-current="true"]').dataset.coachOpen,'next');
+  assert.match(app.d.querySelector('#chat').textContent,/Keep this conversation/);assert.doesNotMatch(app.d.querySelector('#chat').textContent,/Delete this conversation/);
+  assert.equal(app.d.querySelector('#chatform textarea').value,'Other draft');assert.equal(app.d.activeElement.dataset.coachOpen,'next');
+  app.d.querySelector('[data-coach-delete="next"]').click();
+  assert.equal(app.d.querySelectorAll('[data-coach-open]').length,0);assert.ok(app.d.querySelector('.coach-empty'));assert.equal(app.d.activeElement.hasAttribute('data-coach-new'),true);
+  const saved=JSON.parse(app.w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1'));assert.deepEqual(saved.chats,[]);assert.equal(saved.selected,null);assert.equal(app.errors.length,0);
+ }finally{app.close();}
+});
+
+
+test('chat deletion asks for confirmation and Cancel preserves the conversation',()=>{
+ const app=open('Coach');
+ try{
+  const before=app.w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1');let confirmations=0;
+  app.w.confirm=message=>{confirmations++;assert.match(message,/Delete this chat/);assert.match(message,/Explain DNS/);return false;};
+  app.d.querySelector('[data-coach-delete="chat"]').click();
+  assert.equal(confirmations,1);assert.equal(app.w.localStorage.getItem('nowra-mobile-guest:coach-chats-v1'),before);assert.ok(app.d.querySelector('[data-coach-open="chat"]'));
+  app.w.confirm=()=>true;app.d.querySelector('[data-coach-delete="chat"]').click();assert.equal(app.d.querySelector('[data-coach-open="chat"]'),null);
+  assert.equal(app.errors.length,0);
+ }finally{app.close();}
 });

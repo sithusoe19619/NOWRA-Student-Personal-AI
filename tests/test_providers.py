@@ -45,3 +45,11 @@ class ProviderTests(unittest.TestCase):
     @patch('backend.coach.generate',return_value='{"answer":"plan","plan":[{"title":"Linux","date":"2099-01-01","time":"10:00","minutes":30},{"title":"bad","date":"2099-01-01","time":"23:59","minutes":30}]}')
     def test_plan(self, gen):
         self.assertEqual(len(ask({'mode':'plan','dailyMinutes':60})['plan']),1)
+
+    @patch.dict(os.environ, {'GEMINI_API_KEY':'test','GEMINI_MODEL':'gemini-3.1-flash-lite'})
+    @patch('backend.providers.urllib.request.urlopen')
+    def test_verification_uses_a_bounded_output_budget(self,urlopen):
+        from backend.coach_chat import VERIFICATION_SCHEMA
+        urlopen.return_value.__enter__.return_value.read.return_value=json.dumps({'candidates':[{'content':{'parts':[{'text':'{"supported":true,"correctedAnswer":"","sourceIds":[]}'}]}}]}).encode()
+        generate([{'role':'system','content':'Review'},{'role':'user','content':'A draft'}],False,selected='gemini',schema=VERIFICATION_SCHEMA)
+        self.assertEqual(json.loads(urlopen.call_args.args[0].data)['generationConfig']['maxOutputTokens'],512)

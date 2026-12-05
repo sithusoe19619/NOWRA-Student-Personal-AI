@@ -270,13 +270,16 @@ button.plan-day { display: flex; flex-direction: column; align-items: flex-start
   }
   body:has(#resume-output:not([hidden])) > :not(#main),
   body:has(#resume-output:not([hidden])) #main > :not(.w),
-  body:has(#resume-output:not([hidden])) #main > .w > :not(#resume-output),
+  body:has(#resume-output:not([hidden])) #main :not(#resume-output):not(#resume-output *):not(:has(#resume-output)),
   #resume-output > :not(#resume-preview) { display: none !important; }
 
   body:has(#resume-output:not([hidden])) #main,
-  body:has(#resume-output:not([hidden])) #main > .w,
+  body:has(#resume-output:not([hidden])) #main :has(#resume-output),
   #resume-preview {
     display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
     width: auto;
     max-width: none;
     margin: 0;

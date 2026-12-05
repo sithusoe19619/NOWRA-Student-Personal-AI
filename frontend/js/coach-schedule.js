@@ -95,5 +95,50 @@ const nowraCoachSchedule = (() => {
     });
   }
 
-  return {draft, canSave, dateKey, clockMinutes, clock};
+
+  // Resolve every reference against one captured browser-local instant.
+  function requestedTimes(text, now = new Date()) {
+    const base = new Date(now); base.setSeconds(0, 0);
+    const absoluteDate = /\b(\d{4}-\d{2}-\d{2})\b/.exec(text)?.[1]
+      || dateKey(/\btomorrow\b/i.test(text) ? dayAt(dateKey(base), 1) : base);
+    const refs = [];
+    const pattern = /\bin\s+(\d+)\s*(minutes?|mins?|hours?|hrs?)\b|\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b|\b([01]\d|2[0-3]):([0-5]\d)\b/gi;
+    for (const match of text.matchAll(pattern)) {
+      let date, time;
+      if (match[1]) {
+        const value = new Date(base.valueOf() + Number(match[1]) * (/^h/i.test(match[2]) ? 60 : 1) * minute);
+        date = dateKey(value); time = clock(value.getHours() * 60 + value.getMinutes());
+      } else {
+        date = absoluteDate;
+        time = match[5] ? clock(Number(match[3]) % 12 * 60 + (/pm/i.test(match[5]) ? 720 : 0) + Number(match[4] || 0)) : match[6] + ':' + match[7];
+      }
+      if (!refs.some(r => r.date === date && r.time === time)) refs.push({date, time});
+    }
+    return refs;
+  }
+
+  function overlaps(row, events) {
+    const slot = interval(row);
+    return events.filter(e => e.id !== row.id && Number.isFinite(interval(e).start)
+      && slot.start < interval(e).end && interval(e).start < slot.end);
+  }
+
+  function availableTimes(row, events, now = new Date(), limit = 3) {
+    const duration = Number(row.minutes);
+    if (!Number.isInteger(duration) || duration < 5 || duration > 720) return [];
+    const start = Math.max(clockMinutes(row.time), row.date === dateKey(now) ? Math.ceil((now.getHours() * 60 + now.getMinutes() + 1) / 5) * 5 : 0);
+    const result = [];
+    for (let m = start; m + duration <= 1440 && result.length < limit; m += 5) {
+      const candidate = {...row, time: clock(m)};
+      const slot = interval(candidate), end = new Date(slot.end), actual = new Date(slot.start);
+      if (slot.start < now.valueOf() || actual.getHours() * 60 + actual.getMinutes() !== m
+        || end.valueOf() > Date.parse(dateKey(dayAt(row.date, 1)) + 'T00:00')
+        || overlaps(candidate, events).length) continue;
+      result.push({date: row.date, time: candidate.time, minutes: duration});
+      m += duration - 5;
+    }
+    return result;
+  }
+
+  return {draft, canSave, dateKey, clockMinutes, clock, requestedTimes, overlaps, availableTimes};
 })();

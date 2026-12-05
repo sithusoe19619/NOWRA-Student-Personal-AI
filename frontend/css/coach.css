@@ -14,6 +14,13 @@
 .coach-history .b:hover { background: var(--soft); border-color: transparent; }
 .coach-history .b[aria-current='true'] { border-color: var(--ac); background: var(--aura-selected); }
 .coach-history > p { margin: 4px; color: var(--mu); font-size: 14px; }
+.coach-history-row { position: relative; min-width: 0; }
+.coach-history-row .b { display: block; -webkit-line-clamp: unset; min-width: 0; padding-inline-end: 48px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coach-history-delete { position: absolute; inset-inline-end: 2px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; min-height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #dc2626; opacity: 0; pointer-events: none; }
+.coach-history-row:hover .coach-history-delete,
+.coach-history-row:focus-within .coach-history-delete { opacity: 1; pointer-events: auto; }
+.coach-history-delete:hover:not(:disabled) { color: #dc2626; background: rgb(220 38 38 / 10%); }
+.coach-history-delete:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
 .coach-content { min-width: 0; }
 .coach-layout .ai-workspace { display: flex; flex-direction: column; gap: 16px; height: min(704px, calc(100dvh - 240px)); min-height: 400px; padding: 20px; }
 .coach-layout .ai-workspace > p { flex: none; margin: 0; }

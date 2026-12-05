@@ -3,6 +3,7 @@
   const nav = document.getElementById('nav');
   const header = document.querySelector('.mobile-brand');
   const logo = header.querySelector('.nowra-logo');
+  logo.src = '/assets/img/ai-logo-diamond.svg';
   const destinations = [['Today', 'home'], ['Journey', 'openbook'], ['Coach', 'chat'],
     ['Calendar', 'cal'], ['Practice', 'pen']];
   nav.setAttribute('aria-label', 'Primary navigation');
@@ -23,6 +24,7 @@
   header.prepend(menu);
 
   const coachLogo = logo.cloneNode();
+  coachLogo.src = '/assets/img/ai-logo-diamond.svg';
   coachLogo.className = 'ai-quick-logo';
   coachLogo.alt = '';
   coachLogo.setAttribute('aria-hidden', 'true');
